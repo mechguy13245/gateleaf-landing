@@ -1,8 +1,26 @@
 import type { Metadata, MetadataRoute } from "next";
 
-const title = "Gateleaf — Travel paperwork, in sync";
-const description =
-  "See how Gateleaf checks travel plans against visa paperwork and spots date changes that affect your group. Try a sample trip to Japan.";
+// Every public page of the landing site. The sitemap lists exactly these.
+const site = {
+  "/": {
+    title: "Gateleaf — Travel paperwork, in sync",
+    description:
+      "See how Gateleaf checks travel plans against visa paperwork and spots date changes that affect your group. Try a sample trip to Japan.",
+  },
+  "/privacy": {
+    title: "Privacy policy — Gateleaf",
+    description:
+      "How Gateleaf handles your trip, documents and account: what goes to AI, what is saved, how long it is kept and how to delete it.",
+  },
+  "/terms": {
+    title: "Terms of use — Gateleaf",
+    description:
+      "What Gateleaf does and doesn’t do. It drafts a Japan visa itinerary and checklist; you review them and submit your own visa application.",
+  },
+} as const;
+
+export type PagePath = keyof typeof site;
+export const pages = Object.keys(site) as PagePath[];
 
 // Only publish a configured HTTPS origin with a DNS name. Request headers
 // and the separately hosted workspace never determine the canonical URL.
@@ -20,20 +38,22 @@ function publicHomepage(configured?: string) {
   return url.href;
 }
 
-export function discovery(configured?: string) {
+export function discovery(configured?: string, path: PagePath = "/") {
   const home = publicHomepage(configured);
+  const url = home && new URL(path, home).href;
+  const { title, description } = site[path];
   return {
     metadata: {
       title,
       description,
       robots: { index: true, follow: true },
-      alternates: home ? { canonical: home } : undefined,
-      openGraph: { title, description, type: "website", siteName: "Gateleaf", url: home },
+      alternates: url ? { canonical: url } : undefined,
+      openGraph: { title, description, type: "website", siteName: "Gateleaf", url },
     } satisfies Metadata,
     robots: {
       rules: { userAgent: "*", allow: "/" },
       sitemap: home && `${home}sitemap.xml`,
     } satisfies MetadataRoute.Robots,
-    sitemap: home ? [{ url: home }] : undefined,
+    sitemap: home ? pages.map((page) => ({ url: new URL(page, home).href })) : undefined,
   };
 }

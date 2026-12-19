@@ -73,7 +73,8 @@ export function Access({ app, variant = "primary" }: { app: string | null; varia
   );
 }
 
-export function Navigation({ app }: { app: string | null }) {
+// `base` is "" on the home page and "/" elsewhere, so section links still work.
+export function Navigation({ app, base = "" }: { app: string | null; base?: string }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -100,10 +101,10 @@ export function Navigation({ app }: { app: string | null }) {
         {open ? <X /> : <Menu />}
       </button>
       <div id="menu" className={open ? "menu expanded" : "menu"} onClick={() => setOpen(false)}>
-        <a href="#how">How it works</a>
-        <a href="#groups">For groups</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
+        <a href={base + "#how"}>How it works</a>
+        <a href={base + "#groups"}>For groups</a>
+        <a href={base + "#pricing"}>Pricing</a>
+        <a href={base + "#faq"}>FAQ</a>
         {app && <a href={app + "/#signin"}>Sign in</a>}
       </div>
     </nav>

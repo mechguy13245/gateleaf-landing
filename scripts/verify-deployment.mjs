@@ -5,7 +5,7 @@ const app = new URL(process.argv[3] || "https://gateleaf-app.vercel.app").origin
 const canonical = new URL(process.env.GATELEAF_LANDING_ORIGIN || base).origin;
 const headers = { "User-Agent": "Googlebot" };
 
-async function get(path) {
+async function fetchPublic(path) {
   const response = await fetch(base + path, {
     headers,
     redirect: "manual",
@@ -13,17 +13,41 @@ async function get(path) {
   });
   assert.equal(response.status, 200, `${path} must be available publicly`);
   assert.doesNotMatch(response.headers.get("x-robots-tag") || "", /noindex/i);
-  return response.text();
+  return response;
+}
+const get = async (path) => (await fetchPublic(path)).text();
+
+function crawlable(html, path) {
+  assert.doesNotMatch(html, /<meta\b[^>]*name="robots"[^>]*noindex/i, `${path} must be indexable`);
+  const url = canonical + path;
+  assert.ok(html.includes(`rel="canonical" href="${url}"`), `${path} canonical must match the landing origin`);
+  assert.doesNotMatch(html, /href="https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[\/#"])/i);
 }
 
 const html = await get("/");
+crawlable(html, "/");
 assert.match(html, /Your trip, minus/);
-assert.doesNotMatch(html, /<meta\b[^>]*name="robots"[^>]*noindex/i);
-assert.ok(html.includes(`rel="canonical" href="${canonical}/"`), "canonical must match the landing origin");
 for (const section of ["start", "signin"]) {
   assert.ok(html.includes(`href="${app}/#${section}"`), `${section} link must open the public workspace`);
 }
-assert.doesNotMatch(html, /href="https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[\/#"])/i);
+
+const privacy = await get("/privacy");
+crawlable(privacy, "/privacy");
+for (const statement of [
+  "Amazon Bedrock",
+  "Raw uploads aren’t stored",
+  "Saved trips are kept until 30 days after your trip ends",
+  "up to 24 hours",
+  "team@helion.agency",
+  "20 December 2026",
+]) {
+  assert.ok(privacy.includes(statement), `privacy policy must state: ${statement}`);
+}
+const terms = await get("/terms");
+crawlable(terms, "/terms");
+for (const statement of ["doesn’t submit visa applications", "VFS New Delhi applicants only", "20 December 2026"]) {
+  assert.ok(terms.includes(statement), `terms must state: ${statement}`);
+}
 
 const robots = await get("/robots.txt");
 assert.match(robots, /^User-Agent: \*$/im);
@@ -32,8 +56,8 @@ assert.ok(robots.includes(`Sitemap: ${canonical}/sitemap.xml`));
 const sitemap = await get("/sitemap.xml");
 assert.deepEqual(
   [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]),
-  [canonical + "/"],
-  "sitemap must contain only the public landing page",
+  [canonical + "/", canonical + "/privacy", canonical + "/terms"],
+  "sitemap must list the home page, privacy policy and terms only",
 );
 
-console.log("PASS public home, Googlebot directives, canonical, sitemap and workspace links");
+console.log("PASS public home, privacy and terms, Googlebot directives, canonicals, sitemap and workspace links");
