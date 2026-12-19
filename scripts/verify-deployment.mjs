@@ -50,6 +50,14 @@ for (const statement of ["doesn’t submit visa applications", "VFS New Delhi ap
   assert.ok(terms.includes(statement), `terms must state: ${statement}`);
 }
 
+for (const [path, type] of [
+  ["/itinerary-preview.webp", "image/webp"],
+  ["/sample-japan-visa-itinerary.pdf", "application/pdf"],
+]) {
+  const response = await fetchPublic(path);
+  assert.equal(response.headers.get("content-type"), type, `${path} must be served as ${type}`);
+}
+
 const robots = await get("/robots.txt");
 assert.match(robots, /^User-Agent: \*$/im);
 assert.match(robots, /^Allow: \/$/m);
@@ -61,4 +69,4 @@ assert.deepEqual(
   "sitemap must list the home page, privacy policy and terms only",
 );
 
-console.log("PASS public home, privacy and terms, Googlebot directives, canonicals, sitemap and workspace links");
+console.log("PASS public home, privacy and terms, Googlebot directives, canonicals, sitemap, sample itinerary and workspace links");

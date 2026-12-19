@@ -15,6 +15,7 @@ import {
 import { Access, Navigation } from "./actions";
 import { SampleTrip } from "./sample-trip";
 import { PricingSection } from "./pricing-section";
+import { ItinerarySection } from "./itinerary";
 import { About, Brand, SiteFooter } from "./site";
 import { email } from "./contact";
 import landscape from "../public/kawaguchi.webp";
@@ -131,6 +132,8 @@ export default async function Home() {
           </div>
           <SampleTrip />
         </section>
+
+        <ItinerarySection />
 
         <section id="groups" className="groups" aria-labelledby="group-title">
           <div className="wrap group-inner">

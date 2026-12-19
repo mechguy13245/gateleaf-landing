@@ -37,6 +37,19 @@ The landing page allows all crawlers, including Googlebot, through `/robots.txt`
 
 For local development, leave this variable unset. With a missing or invalid origin the page stays crawlable, absolute discovery links are omitted and `/sitemap.xml` returns 404. The site never derives a public URL from the incoming Host header.
 
+## Itinerary preview
+
+The home page shows the first page of a real Japan visa itinerary (Schedule of Stay) export, [public/itinerary-preview.webp](public/itinerary-preview.webp), and links the matching [sample PDF](public/sample-japan-visa-itinerary.pdf). Both are published, so only ever use a PDF made from fictional bookings. The current sample was exported with gateleaf-app’s own exporter; its fictional rows are listed in [docs/artwork.md](docs/artwork.md#japan-visa-itinerary-preview).
+
+When the app’s itinerary layout changes, export the fictional schedule again from gateleaf-app and regenerate both files. The PDF renderer isn’t a project dependency, so Vercel builds don’t install it. Add the pinned versions to your local `node_modules` first:
+
+```sh
+npm install --no-save pdfjs-dist@6.5.438 @napi-rs/canvas@1.2.1
+node scripts/render-itinerary-preview.mjs path/to/schedule.pdf
+```
+
+The script renders page 1 at 960 pixels wide as a WebP at quality 80 (about 50 KB) and copies the PDF beside it. Use `--page`, `--width`, `--quality`, `--out` and `--pdf-out` to change those defaults. It prints the page’s first lines so you can confirm you rendered the intended document. Afterwards, check that the alt text and caption in [app/itinerary.tsx](app/itinerary.tsx) still describe the image, and look at the section on a phone and a desktop. The image size comes from the file, so a new export cannot shift the layout.
+
 ## Deploy to Vercel
 
 The `gateleaf-landing` project uses Next.js, Node.js 22 and the repository root. Production releases use `main`. Configure these public values on the Vercel project before deploying:
@@ -63,6 +76,6 @@ npm test
 npm run build
 ```
 
-In the browser, try each sample date, check the navigation on a narrow screen, verify both app links and the fallback early access dialog, and expand each FAQ. The early access link should open an email draft without sending it.
+In the browser, try each sample date, check the navigation on a narrow screen, verify both app links and the fallback early access dialog, and expand each FAQ. The early access link should open an email draft without sending it. Open the sample itinerary PDF, the privacy policy and the terms from the page and the footer, and check the legal pages on a phone.
 
 The site uses Next.js App Router and TypeScript. DM Sans and Newsreader are bundled locally through Fontsource. The artwork and custom icon are included in the repository.
