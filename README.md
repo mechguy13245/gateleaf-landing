@@ -27,6 +27,12 @@ On localhost or 127.0.0.1, Start a trip and Sign in open the workspace on the sa
 
 Early access opens a prefilled email draft to `team@helion.agency`. Visitors must send the email themselves and can copy the address if they do not have a mail app configured. To change the recipient, set `NEXT_PUBLIC_CONTACT_EMAIL` before building. Only use a public contact address.
 
+## Search discovery
+
+The landing page allows all crawlers, including Googlebot, through `/robots.txt`. Set `GATELEAF_LANDING_ORIGIN` at runtime to the public HTTPS origin of this landing site, separate from the workspace. Restart the server after setting it. The home page then includes its canonical link and Open Graph URL, and `/robots.txt` points to `/sitemap.xml`, which lists only the home page.
+
+For local development, leave this variable unset. With a missing or invalid origin the page stays crawlable, absolute discovery links are omitted and `/sitemap.xml` returns 404. The site never derives a public URL from the incoming Host header.
+
 ## Verification
 
 ```sh

@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { discovery } from "./discovery";
 import { workspaceOrigin } from "./workspace";
 import Image from "next/image";
 import {
@@ -17,6 +18,10 @@ import { SampleTrip } from "./sample-trip";
 import { email } from "./contact";
 import landscape from "../public/kawaguchi.webp";
 import journey from "../public/journey.webp";
+
+export function generateMetadata() {
+  return discovery(process.env.GATELEAF_LANDING_ORIGIN).metadata;
+}
 
 const questions = (available: boolean) => [
   [
