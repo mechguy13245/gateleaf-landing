@@ -24,12 +24,12 @@ export function checkTrip(day: Arrival) {
           : "Your arrival falls within the Jan 12–20 policy dates.",
     },
     {
-      name: "Visa application draft",
+      name: "Japan visa itinerary",
       review: day !== 12,
       detail:
         day !== 12
           ? "Change the arrival date from Jan 12 to Jan " + day + "."
-          : "Your draft lists Jan 12 as your arrival date.",
+          : "Your itinerary lists Jan 12 as your arrival date.",
     },
   ];
 }

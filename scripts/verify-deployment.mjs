@@ -26,7 +26,8 @@ function crawlable(html, path) {
 
 const html = await get("/");
 crawlable(html, "/");
-assert.match(html, /Your trip, minus/);
+assert.match(html, /Plan Japan\./);
+assert.match(html, /Get your visa papers right\./);
 for (const section of ["start", "signin"]) {
   assert.ok(html.includes(`href="${app}/#${section}"`), `${section} link must open the public workspace`);
 }

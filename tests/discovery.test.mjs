@@ -33,6 +33,13 @@ test("the privacy policy and terms have their own canonical URLs and titles", ()
   assert.deepEqual(pages, ["/", "/privacy", "/terms"]);
 });
 
+test("the home page makes one promise: Japan planning and visa papers", () => {
+  const { title, description } = discovery().metadata;
+  assert.match(title, /Plan Japan\. Get your visa papers right\./);
+  assert.match(description, /Japan visa itinerary \(Schedule of Stay\)/);
+  assert.match(description, /VFS New Delhi/);
+});
+
 test("missing, invalid or local origins cannot be published to crawlers", () => {
   for (const origin of [
     undefined, "", "invalid", "http://gateleaf.example", "https://localhost:3003",

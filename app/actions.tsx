@@ -12,7 +12,7 @@ export function Access({ app, variant = "primary" }: { app: string | null; varia
 
   if (app) return (
     <a href={app + "/#start"} className={"btn btn-" + variant}>
-      Start a trip <Arrow size={variant === "nav" ? 17 : 19} aria-hidden />
+      Plan my trip <Arrow size={variant === "nav" ? 17 : 19} aria-hidden />
     </a>
   );
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { discovery } from "./discovery";
 import { workspaceOrigin } from "./workspace";
@@ -5,12 +6,13 @@ import Image from "next/image";
 import {
   ArrowUpRight,
   CirclePlay,
+  Info,
   Plus,
-  Plane,
   Users,
   LockKeyhole,
   FileCheck2,
-  CalendarSync,
+  Map as MapIcon,
+  Plane,
 } from "lucide-react";
 import { Access, Navigation } from "./actions";
 import { SampleTrip } from "./sample-trip";
@@ -18,6 +20,7 @@ import { PricingSection } from "./pricing-section";
 import { ItinerarySection } from "./itinerary";
 import { About, Brand, SiteFooter } from "./site";
 import { email } from "./contact";
+import { aiService, checklistScope, sharedTrips } from "./legal";
 import landscape from "../public/kawaguchi.webp";
 import journey from "../public/journey.webp";
 
@@ -25,32 +28,74 @@ export function generateMetadata() {
   return discovery(process.env.GATELEAF_LANDING_ORIGIN).metadata;
 }
 
-const questions = (available: boolean) => [
+const privacyLink = (
+  <a href="/privacy" className="inline-link">
+    privacy policy
+  </a>
+);
+
+const questions = (available: boolean): [string, ReactNode][] => [
   [
-    "Can I check my own documents today?",
-    available ? "Yes. Start with flight and hotel bookings, or make a checklist as a guest. The checklist is for self-funded adults with ordinary Indian passports applying for Japan tourism through New Delhi without a guarantor. Sign in for AI review and saved trips." : "Gateleaf is in preview. The sample trip uses fictional bookings so you can explore the checks without an account. Request early access to hear when you can try it with your own trip.",
+    "Who is Gateleaf for?",
+    "Anyone planning a Japan holiday can use the planner. " +
+      checklistScope +
+      " If you apply somewhere else, check the requirements with the Japanese embassy or consulate that covers where you live.",
+  ],
+  [
+    "Can I try it with my own trip today?",
+    available
+      ? "Yes. Plan as a guest, add your own flight and hotel details, or make a checklist. Sign in to review documents with AI and to save your trip."
+      : "Gateleaf is in preview. The sample trip uses fictional bookings so you can explore the checks without an account. Request early access to hear when you can try it with your own trip.",
+  ],
+  [
+    "Does the AI book anything?",
+    "No. The AI suggests ideas for each day of your trip. It doesn’t book anything or confirm prices, routes or opening times, so treat its plan as a starting point. Gateleaf only checks the flight and hotel details you add.",
   ],
   [
     "What does Gateleaf check?",
-    "Gateleaf compares travel dates, hotel nights and daily plans in your Schedule of Stay. You can add insurance dates too. You’ll see the details behind each flag so you can check the source yourself.",
+    "Gateleaf compares your flight dates, hotel nights and the daily plans in your Japan visa itinerary (Schedule of Stay). You can add insurance dates too. You’ll see the details behind each flag so you can check the source yourself.",
   ],
   [
     "What happens if my plans change?",
-    "When you add an updated booking, Gateleaf will compare it with the rest of your trip and show you which dates or documents need another look. You decide what to update.",
+    "When you add an updated booking, Gateleaf compares it with the rest of your trip and shows you which dates or documents need another look. You decide what to update.",
   ],
+  ["Will everyone in my group see my passport?", "No. " + sharedTrips],
   [
-    "Will everyone in my group see my passport?",
-    "The group view is designed to show progress only. Each traveler will review their own files privately and choose what to share with the organizer.",
-  ],
-  [
-    "Does Gateleaf submit or approve visas?",
-    "No. Gateleaf helps you prepare your paperwork. You review and submit your own application. Always confirm the latest requirements with the relevant embassy or immigration authority.",
+    "Does Gateleaf submit my visa or decide if I’m eligible?",
+    "No. Gateleaf prepares a draft itinerary and checklist. You review them and submit your own application. Only the Japanese embassy or consulate decides on visas, so always check the latest requirements with the Embassy of Japan and VFS Global.",
   ],
   [
     "How are my documents handled?",
-    available ? "The sample uses fictional bookings. In the workspace, keep passport and financial records offline. AI review sends the material you select to the named provider. Gateleaf saves confirmed details and excerpts, and discards the raw uploads." : "The demo runs in your browser using sample data. It has no file uploads or tracking cookies. If you send an early access email, Helion receives your email address and message. You can ask us to remove them at any time.",
+    available ? (
+      <>
+        Keep passports and bank records offline. When you choose AI review, the text or files you select are sent to{" "}
+        {aiService}. Gateleaf saves the details you confirm, encrypted, and never stores the raw upload. Read the{" "}
+        {privacyLink} for what is kept and for how long.
+      </>
+    ) : (
+      <>
+        The demo runs in your browser using sample data. It has no file uploads or tracking cookies. If you send an
+        early access email, Helion receives your email address and message. You can ask us to remove them at any
+        time. Read the {privacyLink} for how the app handles your trip.
+      </>
+    ),
   ],
 ];
+
+const steps = [
+  [
+    "Plan with AI",
+    "Describe your trip in a sentence. Gateleaf asks what’s missing, then suggests a day-by-day plan. These are ideas to edit, not bookings.",
+  ],
+  [
+    "Check your dates",
+    "Add your own flight and hotel details. Gateleaf compares them with your plan and flags nights without a hotel or dates that don’t match.",
+  ],
+  [
+    "Print your papers",
+    "Download a draft Japan visa itinerary (Schedule of Stay) and a checklist for VFS New Delhi. You review them and submit your own application.",
+  ],
+] as const;
 
 function AirTrail() {
   return (
@@ -85,16 +130,21 @@ export default async function Home() {
             <Access app={app} variant="nav" />
           </header>
           <div id="main" className="hero wrap">
-            <div className="kicker">
-              <span className="dash" /> Japan tourist visa · New Delhi
+            <div className="kicker hero-kicker">
+              <span className="dash" />
+              <span>
+                Japan trip + visa papers <span className="sep">·</span>{" "}
+                <span className="nowrap">for VFS New Delhi applicants</span>
+              </span>
             </div>
             <h1>
-              Your trip, minus
+              Plan Japan.
               <br />
-              <em>the paperwork.</em>
+              <em>Get your visa papers right.</em>
             </h1>
             <p>
-              Check your bookings, prepare a Schedule of Stay and keep track of paperwork for each traveler. For self-funded adults applying without a guarantor.
+              Get AI ideas for each day, check your own flight and hotel dates, and download a draft Japan visa
+              itinerary (Schedule of Stay) and checklist.
             </p>
             <div className="ctas">
               <Access app={app} />
@@ -103,17 +153,55 @@ export default async function Home() {
                 Try a sample trip
               </a>
             </div>
+            <p className="hero-note">
+              <span className="nowrap">Free during the pilot</span>
+              {app && (
+                <>
+                  {" · "}
+                  <span className="nowrap">No bookings needed to start</span>
+                </>
+              )}
+            </p>
           </div>
           <AirTrail />
         </div>
 
-        <section id="how" className="wrap section demo" aria-labelledby="how-title">
+        <section id="how" className="wrap steps-section" aria-labelledby="steps-title">
+          <div className="steps-head">
+            <span className="kicker">
+              <span className="dash" /> How it works
+            </span>
+            <h2 id="steps-title">
+              Plan, check,
+              <br />
+              <em>then print.</em>
+            </h2>
+            <p>The fun part and the paperwork, in one trip.</p>
+          </div>
+          <ol className="steps" role="list">
+            {steps.map(([title, text], index) => (
+              <li key={title}>
+                <span className="step-number" aria-hidden>
+                  {index + 1}
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="steps-note">
+            <Info size={16} aria-hidden />
+            <span>Anyone can plan a Japan trip. {checklistScope}</span>
+          </p>
+        </section>
+
+        <section className="wrap section demo" aria-labelledby="demo-title">
           <div className="demo-copy">
             <span className="kicker">
               <span className="dash" />
-              How it works
+              Try the sample
             </span>
-            <h2 id="how-title">
+            <h2 id="demo-title">
               One flight changes.
               <br />
               <em>What else does?</em>
@@ -147,7 +235,7 @@ export default async function Home() {
             <div className="group-copy">
               <span className="kicker">
                 <span className="dash" />
-                Families &amp; groups
+                Couples, families &amp; groups
               </span>
               <h2 id="group-title">
                 One trip.
@@ -155,21 +243,21 @@ export default async function Home() {
                 <em>Everyone in sync.</em>
               </h2>
               <p>
-                From a family holiday to a destination wedding, see who’s ready without collecting
-                everyone’s passports in a group chat.
+                From a trip for two to a family holiday, keep everyone on the same plan without collecting
+                passports in a group chat.
               </p>
               <ul>
                 <li>
                   <Users aria-hidden />
-                  Invite travelers with a shared trip link.
+                  Invite your travellers with a private link.
+                </li>
+                <li>
+                  <MapIcon aria-hidden />
+                  They see the plan, flights, hotels and itinerary.
                 </li>
                 <li>
                   <FileCheck2 aria-hidden />
-                  Keep each person’s documents private.
-                </li>
-                <li>
-                  <CalendarSync aria-hidden />
-                  See the progress each traveler chooses to share.
+                  Each person’s documents and checklist stay private.
                 </li>
               </ul>
               <Access app={app} variant="light" />

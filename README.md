@@ -1,6 +1,6 @@
 # Gateleaf
 
-An interactive landing page for Helion’s travel paperwork assistant. Try changing the arrival date on a fictional New Delhi to Tokyo trip to see how it affects a hotel booking, insurance dates and a draft visa application.
+The landing site for Gateleaf, Helion Studio’s Japan trip planner and visa paperwork assistant for travellers who apply at VFS New Delhi. It makes one promise, the same one the app opens with: plan Japan, then get your visa papers right. Try changing the arrival date on a fictional New Delhi to Tokyo trip to see how it affects a hotel booking, insurance dates and the Japan visa itinerary, then look at a real itinerary export.
 
 [Desktop preview](docs/desktop.webp) · [Full mobile preview](docs/mobile.webp) · [Illustrations and prompts](docs/artwork.md)
 
@@ -23,7 +23,7 @@ The sample runs locally in the browser. January 12 matches all three example dat
 
 The preview accepts no file uploads and performs no immigration assessment or real booking changes. It needs no model credentials, database or API keys.
 
-On localhost or 127.0.0.1, Start a trip and Sign in open the workspace on the same host at port 3026. Run gateleaf-app alongside this site. For an available public workspace set `GATELEAF_APP_ORIGIN` to its HTTPS origin at runtime. Public hosts without a configured origin retain the preview path and never send a visitor to their own localhost.
+On localhost or 127.0.0.1, Plan my trip and Sign in open the workspace on the same host at port 3026. Plan my trip uses the app’s own label for the action it opens. Run gateleaf-app alongside this site. For an available public workspace set `GATELEAF_APP_ORIGIN` to its HTTPS origin at runtime. Public hosts without a configured origin retain the preview path and never send a visitor to their own localhost.
 
 Pricing is free during the pilot, with a planned ₹799 per trip for up to four travellers that is not charged today. The figures live in [app/pricing.ts](app/pricing.ts) and mirror the app’s pricing screen. Every rupee sign is set in the system font through [app/money.tsx](app/money.tsx), because the bundled fonts only carry ₹ in extra latin-ext files.
 

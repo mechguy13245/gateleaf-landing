@@ -3,9 +3,9 @@ import type { Metadata, MetadataRoute } from "next";
 // Every public page of the landing site. The sitemap lists exactly these.
 const site = {
   "/": {
-    title: "Gateleaf — Travel paperwork, in sync",
+    title: "Gateleaf — Plan Japan. Get your visa papers right.",
     description:
-      "See how Gateleaf checks travel plans against visa paperwork and spots date changes that affect your group. Try a sample trip to Japan.",
+      "Plan a Japan trip with AI, check your own flight and hotel dates, and draft your Japan visa itinerary (Schedule of Stay) and checklist for VFS New Delhi. Free during the pilot.",
   },
   "/privacy": {
     title: "Privacy policy — Gateleaf",
