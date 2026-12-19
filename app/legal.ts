@@ -4,10 +4,14 @@
 export const effectiveDate = "20 December 2026";
 export const effectiveDateTime = "2026-12-20";
 
-// The app names its configured processor before anything is sent. Keep this in
-// step with the app's AI_PROVIDER setting.
-export const aiService = "Amazon Bedrock";
-export const aiServiceOwner = "Amazon Web Services";
+// The hosted app names its configured processor before anything is sent, and
+// this site describes the hosted app. Hosted production runs
+// AI_PROVIDER=anthropic (gateleaf-app docs/operations.md; the live /api/plan
+// reported "anthropic" on 20 December 2026), so the app says "Anthropic".
+// Local development may use Amazon Bedrock instead. Keep this in step with the
+// hosted AI_PROVIDER setting.
+export const aiService = "Anthropic";
+export const aiModels = "the Claude AI models";
 
 export const retention =
   "Saved trips are kept until 30 days after your trip ends, or 90 days after your last change if your trip has no dates yet.";

@@ -36,7 +36,7 @@ for (const legal of ['href="/privacy"', 'href="/terms"']) assert.ok(html.include
 const privacy = await get("/privacy");
 crawlable(privacy, "/privacy");
 for (const statement of [
-  "Amazon Bedrock",
+  "Anthropic",
   "Raw uploads aren’t stored",
   "Saved trips are kept until 30 days after your trip ends",
   "up to 24 hours",

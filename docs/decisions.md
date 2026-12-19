@@ -56,7 +56,7 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
 - **Decision:**
   - Add `/privacy` and `/terms`, effective 20 December 2026, in plain language. They use the home page’s painted cover and type, a “short version” summary, and a sticky contents list on wide screens.
   - The privacy policy covers:
-    - the trip request and selected documents or text sent to Amazon Bedrock, which the app names before anything is sent;
+    - the trip request and selected documents or text sent to Anthropic, which the app names before anything is sent;
     - raw uploads not stored, with confirmed details, short excerpts and file names kept;
     - saved trips encrypted;
     - guest drafts in that browser tab for up to 24 hours;
@@ -64,7 +64,7 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
     - accounts: username and password with recovery codes, or optional Google sign-in without kept Google tokens;
     - shared trips: plan, flights, hotels and itinerary visible, with documents and checklists private;
     - private invitation links, and shared plan links that are read-only and expire;
-    - the services used, named in the operations guide: Amazon Web Services, Vercel, Supabase and Google;
+    - the services used, named in the operations guide: Anthropic, Vercel, Supabase and Google;
     - processing outside India, in Japan and the United States;
     - cookies: none on this site, and in the app only for sign-in;
     - deletion and backup choices, and the contact `team@helion.agency`.
@@ -82,8 +82,8 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
 - **Consequence (check before publishing):**
   1. Retention uses the new rule from GL-041–GL-044. The app’s current docs (operations guide, GL-011) still say 30 days after the last save.
   2. Shared trips and shared plan links describe the changes in GL-041–GL-044 and GL-051–GL-053. The current docs say an invite gives a blank copy and plan links don’t exist yet.
-  3. The operations guide configures hosted production with `AI_PROVIDER=anthropic`, while the local default and the brief name Amazon Bedrock. If hosted production keeps Anthropic, change `aiService` and `aiServiceOwner` in `app/legal.ts`.
-  4. Processing locations follow the operations guide (Vercel functions in Tokyo beside the database) and the README (Bedrock in us-east-1). Update them if either changes.
+  3. Resolved by the coordinator on 20 December 2026: the brief named Amazon Bedrock, but hosted production runs `AI_PROVIDER=anthropic` (the operations guide, and the live app's `/api/plan` reported `anthropic`). Its Vercel project has an Anthropic key and no AWS credentials. Because the app tells hosted users "Anthropic" before sending, the policy and FAQ now name Anthropic, which provides the Claude AI models. Amazon Bedrock is only the local development default. If the hosted `AI_PROVIDER` changes, change `aiService` and `aiModels` in `app/legal.ts` and the expected statement in `scripts/verify-deployment.mjs`.
+  4. Processing locations follow the operations guide: Vercel functions run in Tokyo beside the database, and Anthropic's API processes in the United States. Update them if either changes.
   5. Change the effective date whenever the meaning changes.
 - **Evidence:** `D10-privacy-fold.png`, `D12-privacy-full.png`, `D11-terms-fold.png`, `D13-terms-full.png` and `M10`–`M13`. No horizontal overflow at 1440, 1024, 820, 390 or 320 pixels. `tests/legal.test.mjs` and `tests/discovery.test.mjs` cover the statements and URLs. `scripts/verify-deployment.mjs` checks the published pages. The local run printed PASS against a production-mode server.
 

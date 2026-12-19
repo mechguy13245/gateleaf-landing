@@ -6,7 +6,7 @@ import { email } from "../app/contact.ts";
 // These statements are published in the privacy policy, terms and FAQ. They
 // must match the app's documented behaviour; see LD-004.
 test("the policies name the AI processor, retention rule and guest-draft limit", () => {
-  assert.equal(aiService, "Amazon Bedrock");
+  assert.equal(aiService, "Anthropic");
   assert.equal(
     retention,
     "Saved trips are kept until 30 days after your trip ends, or 90 days after your last change if your trip has no dates yet.",

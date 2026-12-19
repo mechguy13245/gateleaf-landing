@@ -1,7 +1,7 @@
 import { CalendarClock, FileX2, LockKeyhole, MonitorSmartphone, Sparkles, Users } from "lucide-react";
 import { discovery } from "../discovery";
 import { LegalPage, mail, type LegalSection } from "../legal-page";
-import { aiService, aiServiceOwner, guestDrafts, retention, sharedTrips } from "../legal";
+import { aiModels, aiService, guestDrafts, retention, sharedTrips } from "../legal";
 
 export function generateMetadata() {
   return discovery(process.env.GATELEAF_LANDING_ORIGIN, "/privacy").metadata;
@@ -87,9 +87,9 @@ const sections: LegalSection[] = [
       <>
         <p>
           Gateleaf uses AI to suggest trip plans and to read the booking details you choose to review. When you use
-          these features, your trip request and the documents or text you select are sent to {aiService}, an AI
-          service run by {aiServiceOwner}. The app names the service before you send anything. {aiService} handles
-          what it receives under its own data policies.
+          these features, your trip request and the documents or text you select are sent to {aiService}, which
+          provides {aiModels}. The app names the service before you send anything. {aiService} handles what it
+          receives under its own data policies.
         </p>
         <p>
           Nothing goes to AI until you choose a feature that uses it. AI plans are provisional ideas, not bookings or
@@ -122,7 +122,7 @@ const sections: LegalSection[] = [
         <p>These services run Gateleaf and process information for it:</p>
         <ul>
           <li>
-            <strong>{aiServiceOwner}</strong> provides {aiService}, for AI processing.
+            <strong>{aiService}</strong> provides {aiModels}, for AI processing.
           </li>
           <li>
             <strong>Vercel</strong> hosts this website and the Gateleaf app.
