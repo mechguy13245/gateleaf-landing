@@ -1,0 +1,39 @@
+# Gateleaf
+
+An interactive landing page for Helion’s travel paperwork assistant. Try changing the arrival date on a fictional New Delhi to Tokyo trip to see how it affects a hotel booking, insurance dates and a draft visa application.
+
+[Desktop preview](docs/desktop.webp) · [Full mobile preview](docs/mobile.webp) · [Illustrations and prompts](docs/artwork.md)
+
+![Gateleaf landing page with a view of Mount Fuji](docs/desktop.webp)
+
+## Run locally
+
+Use Node.js 22.16 or newer in the 22.x line.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost on port 3003](http://localhost:3003). For a production build, run `npm run build` followed by `npm run start`.
+
+## Scope
+
+The sample runs locally in the browser. January 12 matches all three example dates. January 11 flags all three documents. January 13 leaves insurance unchanged. The rules live in [app/checks.ts](app/checks.ts).
+
+The preview accepts no file uploads and performs no immigration assessment or real booking changes. It needs no model credentials, database or API keys.
+
+Early access opens a prefilled email draft to `team@helion.agency`. Visitors must send the email themselves and can copy the address if they do not have a mail app configured. To change the recipient, set `NEXT_PUBLIC_CONTACT_EMAIL` before building. Only use a public contact address.
+
+## Verification
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+In the browser, try each sample date, check the navigation on a narrow screen, open and dismiss the early access dialog with Escape, and expand each FAQ. The early access link should open an email draft without sending it.
+
+The site uses Next.js App Router and TypeScript. DM Sans and Newsreader are bundled locally through Fontsource. The artwork and custom icon are included in the repository.
