@@ -253,7 +253,7 @@ export default async function Home() {
                 </li>
                 <li>
                   <MapIcon aria-hidden />
-                  They see the plan, flights, hotels and itinerary.
+                  While you share, they see the plan, flights, hotels and itinerary.
                 </li>
                 <li>
                   <FileCheck2 aria-hidden />

@@ -9,7 +9,7 @@ test("the policies name the AI processor, retention rule and guest-draft limit",
   assert.equal(aiService, "Anthropic");
   assert.equal(
     retention,
-    "Saved trips are kept until 30 days after your trip ends, or 90 days after your last change if your trip has no dates yet.",
+    "Saved trips are kept until 30 days after your trip ends (and at least 30 days after your last change), or 90 days after your last change if your trip has no dates yet.",
   );
   assert.match(guestDrafts, /browser tab for up to 24 hours/);
 });

@@ -167,6 +167,7 @@ const sections: LegalSection[] = [
           Invitation links are private: anyone with an unused link can accept it, so send it only to the person you
           mean.
         </li>
+        <li>The organizer can stop sharing at any time. Invited travellers can leave and keep their own copy.</li>
         <li>Shared plan links are read-only and expire.</li>
       </ul>
     ),
