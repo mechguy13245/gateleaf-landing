@@ -2,7 +2,7 @@
 
 The landing site for Gateleaf, Helion Studio’s Japan trip planner and visa paperwork assistant for travellers who apply at VFS New Delhi. It makes one promise, the same one the app opens with: plan Japan, then get your visa papers right. Try changing the arrival date on a fictional New Delhi to Tokyo trip to see how it affects a hotel booking, insurance dates and the Japan visa itinerary, then look at a real itinerary export.
 
-[Desktop preview](docs/desktop.webp) · [Full mobile preview](docs/mobile.webp) · [Illustrations and prompts](docs/artwork.md)
+[Desktop preview](docs/desktop.webp) · [Full mobile preview](docs/mobile.webp) · [Illustrations and prompts](docs/artwork.md) · [Decisions](docs/decisions.md)
 
 ![Gateleaf landing page with a view of Mount Fuji](docs/desktop.webp)
 
