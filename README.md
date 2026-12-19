@@ -33,6 +33,23 @@ The landing page allows all crawlers, including Googlebot, through `/robots.txt`
 
 For local development, leave this variable unset. With a missing or invalid origin the page stays crawlable, absolute discovery links are omitted and `/sitemap.xml` returns 404. The site never derives a public URL from the incoming Host header.
 
+## Deploy to Vercel
+
+The `gateleaf-landing` project uses Next.js, Node.js 22 and the repository root. Production releases use `main`. Configure these public values on the Vercel project before deploying:
+
+| Variable | Value |
+| --- | --- |
+| `GATELEAF_LANDING_ORIGIN` | `https://gateleaf-landing.vercel.app` |
+| `GATELEAF_APP_ORIGIN` | The available public HTTPS workspace origin |
+
+The landing site needs no Supabase credentials, management token or database secret. Local `.env` files remain ignored by Git and are explicitly excluded from Vercel uploads. `vercel.json` records the framework, build and install commands. Inspect uploads with `vercel deploy --dry --json` before a CLI release.
+
+Once both sites are available, verify the public landing responses and workspace links:
+
+```sh
+node scripts/verify-deployment.mjs https://gateleaf-landing.vercel.app https://gateleaf-app.vercel.app
+```
+
 ## Verification
 
 ```sh
