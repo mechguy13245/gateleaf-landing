@@ -516,39 +516,78 @@ legend {
 }
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin-top: 35px;
 }
 .pricing-card {
-  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px 32px 32px;
   border: 1px solid var(--rule);
   border-radius: 18px;
   background: #fffdf7;
+}
+.pricing-pilot {
+  border-color: #cdc5a9;
+  box-shadow:
+    0 18px 42px -24px #673b0b33,
+    0 3px 4px #45331307;
+}
+.pricing-card p {
+  max-width: 440px;
+  font-size: 16px;
+}
+.pricing-card .btn {
+  margin-top: 26px;
+}
+.pricing-tag {
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #e7f2e3;
+  color: #1d5a3b;
+}
+.pricing-tag-muted {
+  background: #f4ecd9;
+  color: #7c4620;
 }
 .pricing h3 {
   font-size: 20px;
   font-weight: 600;
   margin: 0;
 }
-.pricing-price {
+.pricing .pricing-price {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 23px 0 13px;
+  gap: 4px 12px;
+  margin: 22px 0 12px;
+  font-weight: 500;
 }
 .pricing-price strong {
-  font: 520 clamp(42px, 4.3vw, 64px)/1.05 var(--display);
+  font: 520 clamp(48px, 4.6vw, 68px)/1 var(--display);
   letter-spacing: -1.8px;
   color: var(--ink);
 }
-.pricing-price span,
-.pricing-status {
-  font-size: 14px;
+.pricing-price span {
+  font-size: 16px;
+  color: var(--body);
 }
-.pricing-status {
-  color: var(--rust);
+.rupee {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.pricing-price .currency {
+  margin-right: 0.04em;
+  font-size: 0.56em;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: 0.5em;
+  color: var(--ink);
 }
 .pricing-detail {
   display: grid;
@@ -571,14 +610,23 @@ legend {
 .pricing-detail li svg {
   margin-top: 3px;
 }
-.pricing-availability {
-  padding: 25px 28px;
+.pricing-detail ul {
+  margin-bottom: 0;
+}
+.pricing .pricing-fees {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 22px 26px;
+  margin-top: 44px;
   background: #edf1e7;
   border-radius: 14px;
-}
-.pricing-availability p {
-  margin-top: 12px;
   font-size: 15px;
+  color: #2f4a3f;
+}
+.pricing-fees svg {
+  margin-top: 1px;
+  color: var(--ink);
 }
 .faq {
   align-items: start;
@@ -828,8 +876,11 @@ footer .brand svg {
   .pricing-card {
     padding: 25px;
   }
-  .pricing-price {
-    margin-top: 15px;
+  .pricing .pricing-price {
+    margin-top: 16px;
+  }
+  .pricing .pricing-fees {
+    margin-top: 0;
   }
   .pricing-detail {
     grid-template-columns: 1fr;

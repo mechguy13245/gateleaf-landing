@@ -1,5 +1,7 @@
-import { ArrowUpRight, Check } from "lucide-react";
-import { pilotFeatures, plans } from "./pricing";
+import { Check, Landmark } from "lucide-react";
+import { Access } from "./actions";
+import { Inr } from "./money";
+import { pilotFeatures, plannedTripPrice, visaFeeContext } from "./pricing";
 
 export function PricingSection({ app }: { app: string | null }) {
   return (
@@ -11,42 +13,47 @@ export function PricingSection({ app }: { app: string | null }) {
         <h2 id="pricing-title">
           Plan the trip.<br /><em>Know the price.</em>
         </h2>
-        <p>Planned monthly subscriptions · Prices in USD</p>
+        <p>One price per trip, in rupees. No subscription.</p>
       </div>
       <div className="pricing-grid">
-        {plans.map((plan) => (
-          <article className="pricing-card" key={plan.name}>
-            <h3>{plan.name}</h3>
-            <p className="pricing-price">
-              <strong>${plan.monthlyPrice}</strong>
-              <span>/ month</span>
-            </p>
-            <p className="pricing-status">Planned subscription</p>
-          </article>
-        ))}
+        <article className="pricing-card pricing-pilot" aria-labelledby="pilot-title">
+          <span className="pricing-tag">Today</span>
+          <h3 id="pilot-title" className="pricing-price">
+            <strong>Free</strong> <span>during the pilot</span>
+          </h3>
+          <p>Plan your trip, check your dates and download your itinerary and checklist at no cost.</p>
+          <Access app={app} />
+        </article>
+        <article className="pricing-card" aria-labelledby="planned-title">
+          <span className="pricing-tag pricing-tag-muted">After the pilot · planned</span>
+          <h3 id="planned-title" className="pricing-price">
+            <strong>
+              <span className="currency rupee">₹</span>
+              {plannedTripPrice.amountInr.toLocaleString("en-IN")}
+            </strong>{" "}
+            <span>per trip · up to {plannedTripPrice.travellers} travellers</span>
+          </h3>
+          <p>
+            One payment per trip, not per person and not a subscription. This is a planned price: you won’t be charged
+            during the pilot, and checkout isn’t available yet.
+          </p>
+        </article>
       </div>
       <div className="pricing-detail">
         <div>
-          <h3>Explore the current pilot</h3>
+          <h3>Included in the pilot</h3>
           <ul>
             {pilotFeatures.map((feature) => (
               <li key={feature}><Check size={18} aria-hidden /> {feature}</li>
             ))}
           </ul>
-          <a href={app ? app + "/#pricing" : "#sample"} className="btn btn-primary">
-            {app ? "View plans in Gateleaf" : "Try the sample trip"}
-            <ArrowUpRight size={18} aria-hidden />
-          </a>
         </div>
-        <div className="pricing-availability">
-          <h3>Checkout is not available yet.</h3>
-          <p>
-            Paid plans cannot be activated. Plan inclusions will be confirmed before
-            checkout opens. {app
-              ? "Current pilot access continues without choosing a plan. Start with a guest checklist, or sign in for AI review and saved trips."
-              : "Try the sample trip with fictional bookings to explore Gateleaf while workspace access is in preview."}
-          </p>
-        </div>
+        <p className="pricing-fees">
+          <Landmark size={20} aria-hidden />
+          <span>
+            <Inr>{visaFeeContext}</Inr>
+          </span>
+        </p>
       </div>
     </section>
   );

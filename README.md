@@ -25,6 +25,8 @@ The preview accepts no file uploads and performs no immigration assessment or re
 
 On localhost or 127.0.0.1, Start a trip and Sign in open the workspace on the same host at port 3026. Run gateleaf-app alongside this site. For an available public workspace set `GATELEAF_APP_ORIGIN` to its HTTPS origin at runtime. Public hosts without a configured origin retain the preview path and never send a visitor to their own localhost.
 
+Pricing is free during the pilot, with a planned ₹799 per trip for up to four travellers that is not charged today. The figures live in [app/pricing.ts](app/pricing.ts) and mirror the app’s pricing screen. Every rupee sign is set in the system font through [app/money.tsx](app/money.tsx), because the bundled fonts only carry ₹ in extra latin-ext files.
+
 Early access opens a prefilled email draft to `team@helion.agency`. Visitors must send the email themselves and can copy the address if they do not have a mail app configured. To change the recipient, set `NEXT_PUBLIC_CONTACT_EMAIL` before building. Only use a public contact address.
 
 ## Search discovery

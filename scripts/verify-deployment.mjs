@@ -20,7 +20,7 @@ const html = await get("/");
 assert.match(html, /Your trip, minus/);
 assert.doesNotMatch(html, /<meta\b[^>]*name="robots"[^>]*noindex/i);
 assert.ok(html.includes(`rel="canonical" href="${canonical}/"`), "canonical must match the landing origin");
-for (const section of ["start", "signin", "pricing"]) {
+for (const section of ["start", "signin"]) {
   assert.ok(html.includes(`href="${app}/#${section}"`), `${section} link must open the public workspace`);
 }
 assert.doesNotMatch(html, /href="https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[\/#"])/i);
