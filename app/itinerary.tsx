@@ -5,7 +5,7 @@ import preview from "../public/itinerary-preview.webp";
 // The image and PDF are regenerated with scripts/render-itinerary-preview.mjs.
 // Keep this description generic so it stays true when the sample changes.
 const alt =
-  "First page of a sample Japan visa itinerary (Schedule of Stay) made with fictional bookings. A table lists the date, activity plan, contact number and hotel for each day of the trip, with a draft notice at the bottom.";
+  "First page of a sample Japan visa itinerary (Schedule of Stay) made with fictional bookings. A table lists the date, activity plan, contact number and hotel for each day of the trip, with draft notices at the top and bottom.";
 
 export function ItinerarySection() {
   return (
