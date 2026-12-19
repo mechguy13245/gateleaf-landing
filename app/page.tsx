@@ -4,7 +4,6 @@ import { workspaceOrigin } from "./workspace";
 import Image from "next/image";
 import {
   ArrowUpRight,
-  ArrowUp,
   CirclePlay,
   Plus,
   Plane,
@@ -16,6 +15,7 @@ import {
 import { Access, Navigation } from "./actions";
 import { SampleTrip } from "./sample-trip";
 import { PricingSection } from "./pricing-section";
+import { About, Brand, SiteFooter } from "./site";
 import { email } from "./contact";
 import landscape from "../public/kawaguchi.webp";
 import journey from "../public/journey.webp";
@@ -50,18 +50,6 @@ const questions = (available: boolean) => [
     available ? "The sample uses fictional bookings. In the workspace, keep passport and financial records offline. AI review sends the material you select to the named provider. Gateleaf saves confirmed details and excerpts, and discards the raw uploads." : "The demo runs in your browser using sample data. It has no file uploads or tracking cookies. If you send an early access email, Helion receives your email address and message. You can ask us to remove them at any time.",
   ],
 ];
-
-function Brand() {
-  return (
-    <a href="#top" className="brand" aria-label="Gateleaf home">
-      <svg viewBox="0 0 42 42" aria-hidden>
-        <path d="M2 22 40 2 28 39 19 26 34 9 15 24Z" fill="currentColor" />
-        <path d="M15 28C9 28 6 31 4 38c7 0 11-3 11-10Z" fill="#ca4a24" />
-      </svg>
-      Gateleaf
-    </a>
-  );
-}
 
 function AirTrail() {
   return (
@@ -213,15 +201,8 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <footer className="wrap">
-        <Brand />
-        <span>
-          A product of <a href="https://helion.agency">Helion Studio</a>
-        </span>
-        <a href="#top" className="back">
-          Back to top <ArrowUp size={16} aria-hidden />
-        </a>
-      </footer>
+      <About />
+      <SiteFooter />
     </>
   );
 }

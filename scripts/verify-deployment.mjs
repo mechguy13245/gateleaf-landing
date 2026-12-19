@@ -30,6 +30,7 @@ assert.match(html, /Your trip, minus/);
 for (const section of ["start", "signin"]) {
   assert.ok(html.includes(`href="${app}/#${section}"`), `${section} link must open the public workspace`);
 }
+for (const legal of ['href="/privacy"', 'href="/terms"']) assert.ok(html.includes(legal), `home must link ${legal}`);
 
 const privacy = await get("/privacy");
 crawlable(privacy, "/privacy");
