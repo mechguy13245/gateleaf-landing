@@ -23,6 +23,8 @@ The sample runs locally in the browser. January 12 matches all three example dat
 
 The preview accepts no file uploads and performs no immigration assessment or real booking changes. It needs no model credentials, database or API keys.
 
+On localhost or 127.0.0.1, Start a trip and Sign in open the workspace on the same host at port 3026. Run gateleaf-app alongside this site. For an available public workspace set `GATELEAF_APP_ORIGIN` to its HTTPS origin at runtime. Public hosts without a configured origin retain the preview path and never send a visitor to their own localhost.
+
 Early access opens a prefilled email draft to `team@helion.agency`. Visitors must send the email themselves and can copy the address if they do not have a mail app configured. To change the recipient, set `NEXT_PUBLIC_CONTACT_EMAIL` before building. Only use a public contact address.
 
 ## Verification
@@ -34,6 +36,6 @@ npm test
 npm run build
 ```
 
-In the browser, try each sample date, check the navigation on a narrow screen, open and dismiss the early access dialog with Escape, and expand each FAQ. The early access link should open an email draft without sending it.
+In the browser, try each sample date, check the navigation on a narrow screen, verify both app links and the fallback early access dialog, and expand each FAQ. The early access link should open an email draft without sending it.
 
 The site uses Next.js App Router and TypeScript. DM Sans and Newsreader are bundled locally through Fontsource. The artwork and custom icon are included in the repository.

@@ -4,11 +4,17 @@ import { useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Menu, X } from "lucide-react";
 import { accessLink, email } from "./contact";
 
-export function Access({ variant = "primary" }: { variant?: "primary" | "nav" | "light" }) {
+export function Access({ app, variant = "primary" }: { app: string | null; variant?: "primary" | "nav" | "light" }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [copy, setCopy] = useState("Copy address");
   const Arrow = variant === "nav" ? ArrowUpRight : ArrowRight;
+
+  if (app) return (
+    <a href={app + "/#start"} className={"btn btn-" + variant}>
+      Start a trip <Arrow size={variant === "nav" ? 17 : 19} aria-hidden />
+    </a>
+  );
 
   async function copyEmail() {
     try {
@@ -67,7 +73,7 @@ export function Access({ variant = "primary" }: { variant?: "primary" | "nav" | 
   );
 }
 
-export function Navigation() {
+export function Navigation({ app }: { app: string | null }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -97,6 +103,7 @@ export function Navigation() {
         <a href="#how">How it works</a>
         <a href="#groups">For groups</a>
         <a href="#faq">FAQ</a>
+        {app && <a href={app + "/#signin"}>Sign in</a>}
       </div>
     </nav>
   );

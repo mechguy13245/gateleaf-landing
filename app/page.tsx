@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { workspaceOrigin } from "./workspace";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -16,14 +18,14 @@ import { email } from "./contact";
 import landscape from "../public/kawaguchi.webp";
 import journey from "../public/journey.webp";
 
-const questions = [
+const questions = (available: boolean) => [
   [
     "Can I check my own documents today?",
-    "Gateleaf is in preview. The sample trip uses fictional bookings so you can explore the checks without an account. Request early access to hear when you can try it with your own trip.",
+    available ? "Yes. Start with flight and hotel bookings, or make a checklist as a guest. The checklist is for self-funded adults with ordinary Indian passports applying for Japan tourism through New Delhi without a guarantor. Sign in for AI review and saved trips." : "Gateleaf is in preview. The sample trip uses fictional bookings so you can explore the checks without an account. Request early access to hear when you can try it with your own trip.",
   ],
   [
-    "What will Gateleaf check?",
-    "We’re starting with names, travel dates and missing items across flight bookings, hotel reservations, insurance and visa application drafts. You’ll see the details behind each flag so you can check the source yourself.",
+    "What does Gateleaf check?",
+    "Gateleaf compares travel dates, hotel nights and daily plans in your Schedule of Stay. You can add insurance dates too. You’ll see the details behind each flag so you can check the source yourself.",
   ],
   [
     "What happens if my plans change?",
@@ -38,8 +40,8 @@ const questions = [
     "No. Gateleaf helps you prepare your paperwork. You review and submit your own application. Always confirm the latest requirements with the relevant embassy or immigration authority.",
   ],
   [
-    "What information does this preview collect?",
-    "The demo runs in your browser using sample data. It has no file uploads or tracking cookies. If you send an early access email, Helion receives your email address and message. You can ask us to remove them at any time.",
+    "How are my documents handled?",
+    available ? "The sample uses fictional bookings. In the workspace, keep passport and financial records offline. AI review sends the material you select to the named provider. Gateleaf saves confirmed details and excerpts, and discards the raw uploads." : "The demo runs in your browser using sample data. It has no file uploads or tracking cookies. If you send an early access email, Helion receives your email address and message. You can ask us to remove them at any time.",
   ],
 ];
 
@@ -72,7 +74,8 @@ function AirTrail() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const app = workspaceOrigin((await headers()).get("host"), process.env.GATELEAF_APP_ORIGIN);
   return (
     <>
       <a href="#main" className="skip">
@@ -83,12 +86,12 @@ export default function Home() {
           <Image alt="" src={landscape} preload unoptimized className="landscape" />
           <header className="wrap">
             <Brand />
-            <Navigation />
-            <Access variant="nav" />
+            <Navigation app={app} />
+            <Access app={app} variant="nav" />
           </header>
           <div id="main" className="hero wrap">
             <div className="kicker">
-              <span className="dash" /> AI travel document assistant
+              <span className="dash" /> Japan tourist visa · New Delhi
             </div>
             <h1>
               Your trip, minus
@@ -96,11 +99,10 @@ export default function Home() {
               <em>the paperwork.</em>
             </h1>
             <p>
-              Gateleaf checks your visa documents against your bookings, catches missing details, and
-              flags what needs updating when plans change.
+              Check your bookings, prepare a Schedule of Stay and keep track of paperwork for each traveler. For self-funded adults applying without a guarantor.
             </p>
             <div className="ctas">
-              <Access />
+              <Access app={app} />
               <a className="sample-link" href="#sample">
                 <CirclePlay size={23} strokeWidth={1.6} aria-hidden />
                 Try a sample trip
@@ -170,10 +172,10 @@ export default function Home() {
                 </li>
                 <li>
                   <CalendarSync aria-hidden />
-                  See who needs to revisit a changed booking.
+                  See the progress each traveler chooses to share.
                 </li>
               </ul>
-              <Access variant="light" />
+              <Access app={app} variant="light" />
             </div>
           </div>
         </section>
@@ -191,7 +193,7 @@ export default function Home() {
             </a>
           </div>
           <div className="questions">
-            {questions.map(([question, answer]) => (
+            {questions(!!app).map(([question, answer]) => (
               <details key={question} name="questions">
                 <summary>
                   {question}
