@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Access, Navigation } from "./actions";
 import { SampleTrip } from "./sample-trip";
+import { PricingSection } from "./pricing-section";
 import { email } from "./contact";
 import landscape from "../public/kawaguchi.webp";
 import journey from "../public/journey.webp";
@@ -184,6 +185,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        <PricingSection app={app} />
 
         <section id="faq" className="wrap section faq" aria-labelledby="faq-title">
           <div>

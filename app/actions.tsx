@@ -102,6 +102,7 @@ export function Navigation({ app }: { app: string | null }) {
       <div id="menu" className={open ? "menu expanded" : "menu"} onClick={() => setOpen(false)}>
         <a href="#how">How it works</a>
         <a href="#groups">For groups</a>
+        <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         {app && <a href={app + "/#signin"}>Sign in</a>}
       </div>
