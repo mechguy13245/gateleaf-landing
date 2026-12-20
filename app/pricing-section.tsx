@@ -1,7 +1,6 @@
-import { Check, Landmark } from "lucide-react";
+import { Check, Info, Landmark } from "lucide-react";
 import { Access } from "./actions";
-import { Inr } from "./money";
-import { pilotFeatures, plannedTripPrice, visaFeeContext } from "./pricing";
+import { checkoutNote, formatUsd, planFeatures, plans, visaFeeContext } from "./pricing";
 
 export function PricingSection({ app }: { app: string | null }) {
   return (
@@ -13,46 +12,47 @@ export function PricingSection({ app }: { app: string | null }) {
         <h2 id="pricing-title">
           Plan the trip.<br /><em>Know the price.</em>
         </h2>
-        <p>One price per trip, in rupees. No subscription.</p>
+        <p>Monthly plans in US dollars. The same tools on every plan.</p>
       </div>
       <div className="pricing-grid">
-        <article className="pricing-card pricing-pilot" aria-labelledby="pilot-title">
-          <span className="pricing-tag">Today</span>
-          <h3 id="pilot-title" className="pricing-price">
-            <strong>Free</strong> <span>during the pilot</span>
-          </h3>
-          <p>Plan your trip, check your dates and download your itinerary and checklist at no cost.</p>
-          <Access app={app} />
-        </article>
-        <article className="pricing-card" aria-labelledby="planned-title">
-          <span className="pricing-tag pricing-tag-muted">After the pilot · planned</span>
-          <h3 id="planned-title" className="pricing-price">
-            <strong>
-              <span className="currency rupee">₹</span>
-              {plannedTripPrice.amountInr.toLocaleString("en-IN")}
-            </strong>{" "}
-            <span>per trip · up to {plannedTripPrice.travellers} travellers</span>
-          </h3>
-          <p>
-            One payment per trip, not per person and not a subscription. This is a planned price: you won’t be charged
-            during the pilot, and checkout isn’t available yet.
-          </p>
-        </article>
+        {plans.map((plan) => (
+          <article
+            key={plan.key}
+            className={plan.featured ? "pricing-card pricing-featured" : "pricing-card"}
+            aria-labelledby={`plan-${plan.key}`}
+          >
+            <div className="pricing-plan-heading">
+              <h3 id={`plan-${plan.key}`}>{plan.name}</h3>
+              {plan.featured && <span className="pricing-tag">Featured plan</span>}
+            </div>
+            <p className="pricing-description">{plan.description}</p>
+            <p className="pricing-price">
+              <strong>{formatUsd(plan.priceUsd)}</strong>
+              <span>/month</span>
+            </p>
+            <p className="pricing-billing">Monthly plan · US dollars</p>
+            <Access app={app} variant={plan.featured ? "primary" : "outline"} />
+            <div className="pricing-includes">
+              <h4>Included with every plan:</h4>
+              <ul>
+                {planFeatures.map((feature) => (
+                  <li key={feature}>
+                    <Check size={17} aria-hidden /> {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
-      <div className="pricing-detail">
-        <div>
-          <h3>Included in the pilot</h3>
-          <ul>
-            {pilotFeatures.map((feature) => (
-              <li key={feature}><Check size={18} aria-hidden /> {feature}</li>
-            ))}
-          </ul>
-        </div>
-        <p className="pricing-fees">
+      <div className="pricing-notes">
+        <p>
+          <Info size={20} aria-hidden />
+          <span>{checkoutNote}</span>
+        </p>
+        <p>
           <Landmark size={20} aria-hidden />
-          <span>
-            <Inr>{visaFeeContext}</Inr>
-          </span>
+          <span>{visaFeeContext}</span>
         </p>
       </div>
     </section>

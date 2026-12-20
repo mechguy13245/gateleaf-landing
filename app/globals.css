@@ -535,6 +535,15 @@ legend {
 .btn-light:hover {
   background: #ffdfaf;
 }
+.btn-outline {
+  border: 1.3px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
 .pricing {
   padding-top: clamp(74px, 8.5vw, 138px);
   scroll-margin-top: 28px;
@@ -544,31 +553,38 @@ legend {
 }
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 35px;
 }
 .pricing-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 30px 32px 32px;
+  padding: 30px 30px 32px;
   border: 1px solid var(--rule);
   border-radius: 18px;
   background: #fffdf7;
 }
-.pricing-pilot {
+.pricing-featured {
   border-color: #cdc5a9;
   box-shadow:
     0 18px 42px -24px #673b0b33,
     0 3px 4px #45331307;
 }
+.pricing-plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 25px;
+}
 .pricing-card p {
-  max-width: 440px;
   font-size: 16px;
 }
-.pricing-card .btn {
-  margin-top: 26px;
+.pricing .pricing-description {
+  min-height: 3em;
+  margin: 12px 0 0;
 }
 .pricing-tag {
   font: 600 11px/1 var(--sans);
@@ -579,10 +595,6 @@ legend {
   background: #e7f2e3;
   color: #1d5a3b;
 }
-.pricing-tag-muted {
-  background: #f4ecd9;
-  color: #7c4620;
-}
 .pricing h3 {
   font-size: 20px;
   font-weight: 600;
@@ -591,13 +603,12 @@ legend {
 .pricing .pricing-price {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 22px 0 12px;
+  gap: 6px;
+  margin: 22px 0 6px;
   font-weight: 500;
 }
 .pricing-price strong {
-  font: 520 clamp(48px, 4.6vw, 68px)/1 var(--display);
+  font: 520 clamp(48px, 4.6vw, 64px)/1 var(--display);
   letter-spacing: -1.8px;
   color: var(--ink);
 }
@@ -605,54 +616,61 @@ legend {
   font-size: 16px;
   color: var(--body);
 }
-.rupee {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+.pricing .pricing-billing {
+  margin: 0;
+  font-size: 14px;
+  color: var(--body);
 }
-.pricing-price .currency {
-  margin-right: 0.04em;
-  font-size: 0.56em;
-  font-weight: 450;
-  line-height: 1;
-  letter-spacing: 0;
-  vertical-align: 0.5em;
+.pricing-card .btn {
+  align-self: stretch;
+  margin-top: 24px;
+}
+.pricing-includes {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.pricing-includes h4 {
+  margin: 0;
+  font: 600 14px/1.4 var(--sans);
   color: var(--ink);
 }
-.pricing-detail {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 42px;
-  align-items: start;
-  margin-top: 32px;
-}
-.pricing-detail ul {
+.pricing-includes ul {
   display: grid;
   gap: 10px;
-  margin: 20px 0 25px;
+  margin: 14px 0 0;
 }
-.pricing-detail li {
+.pricing-includes li {
   display: flex;
   align-items: start;
   gap: 10px;
+  font-size: 15px;
   line-height: 1.5;
 }
-.pricing-detail li svg {
+.pricing-includes li svg {
+  flex: none;
   margin-top: 3px;
+  color: var(--ink);
 }
-.pricing-detail ul {
-  margin-bottom: 0;
+.pricing-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
 }
-.pricing .pricing-fees {
+.pricing .pricing-notes p {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 22px 26px;
-  margin-top: 44px;
+  margin: 0;
+  padding: 20px 24px;
   background: #edf1e7;
   border-radius: 14px;
   font-size: 15px;
   color: #2f4a3f;
 }
-.pricing-fees svg {
+.pricing-notes svg {
+  flex: none;
   margin-top: 1px;
   color: var(--ink);
 }
@@ -835,6 +853,12 @@ footer .brand svg {
   }
 }
 @media (max-width: 999px) {
+  .pricing-grid {
+    grid-template-columns: minmax(0, 600px);
+  }
+  .pricing .pricing-description {
+    min-height: 0;
+  }
   .menu {
     gap: 20px;
     font-size: 14px;
@@ -910,7 +934,6 @@ footer .brand svg {
 }
 @media (max-width: 790px) {
   .pricing-grid {
-    grid-template-columns: 1fr;
     gap: 15px;
   }
   .pricing-card {
@@ -919,12 +942,9 @@ footer .brand svg {
   .pricing .pricing-price {
     margin-top: 16px;
   }
-  .pricing .pricing-fees {
-    margin-top: 0;
-  }
-  .pricing-detail {
+  .pricing-notes {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 12px;
   }
   header {
     padding-block: 19px;

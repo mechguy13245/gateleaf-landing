@@ -17,6 +17,7 @@ import {
 import { Access, Navigation } from "./actions";
 import { SampleTrip } from "./sample-trip";
 import { PricingSection } from "./pricing-section";
+import { lowestPrice } from "./pricing";
 import { ItinerarySection } from "./itinerary";
 import { About, Brand, SiteFooter } from "./site";
 import { email } from "./contact";
@@ -154,7 +155,7 @@ export default async function Home() {
               </a>
             </div>
             <p className="hero-note">
-              <span className="nowrap">Free during the pilot</span>
+              <span className="nowrap">Plans from {lowestPrice} a month</span>
               {app && (
                 <>
                   {" · "}

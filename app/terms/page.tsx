@@ -1,9 +1,9 @@
-import { BadgeIndianRupee, FilePenLine, Lightbulb, MapPinned, Stamp } from "lucide-react";
+import { BadgeDollarSign, FilePenLine, Lightbulb, MapPinned, Stamp } from "lucide-react";
+import Link from "next/link";
 import { discovery } from "../discovery";
 import { LegalPage, mail, type LegalSection } from "../legal-page";
 import { checklistScope } from "../legal";
-import { Inr } from "../money";
-import { plannedPrice, visaFeeContext } from "../pricing";
+import { planPrices, visaFeeContext } from "../pricing";
 
 export function generateMetadata() {
   return discovery(process.env.GATELEAF_LANDING_ORIGIN, "/terms").metadata;
@@ -31,9 +31,9 @@ const points = [
     text: "The checklist currently covers VFS New Delhi applicants only.",
   },
   {
-    icon: BadgeIndianRupee,
-    title: "Free during the pilot",
-    text: `The planned price of ${plannedPrice} isn’t charged today.`,
+    icon: BadgeDollarSign,
+    title: "Monthly plans in US dollars",
+    text: `${planPrices}. Checkout isn’t available yet, so nothing is charged today.`,
   },
 ];
 
@@ -140,9 +140,22 @@ const sections: LegalSection[] = [
     id: "pricing",
     title: "Pricing",
     body: (
-      <p>
-        <Inr>{`Gateleaf is free during the pilot. After the pilot, we plan to charge ${plannedPrice}. You won’t be charged today, and checkout isn’t available yet. ${visaFeeContext}`}</Inr>
-      </p>
+      <ul>
+        <li>
+          <strong>Prices.</strong> Gateleaf has monthly plans priced in US dollars: {planPrices}, as shown in our{" "}
+          <Link href="/#pricing" className="inline-link">
+            pricing section
+          </Link>
+          . Taxes are added where the law requires.
+        </li>
+        <li>
+          <strong>Billing.</strong> Checkout isn’t available yet, so nothing is charged today. Using Gateleaf or
+          viewing a plan doesn’t create a paid subscription. We’ll tell you before charging starts.
+        </li>
+        <li>
+          <strong>Visa fees.</strong> {visaFeeContext} Gateleaf doesn’t collect them.
+        </li>
+      </ul>
     ),
   },
   {

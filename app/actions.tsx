@@ -4,7 +4,13 @@ import { useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Menu, X } from "lucide-react";
 import { accessLink, email } from "./contact";
 
-export function Access({ app, variant = "primary" }: { app: string | null; variant?: "primary" | "nav" | "light" }) {
+export function Access({
+  app,
+  variant = "primary",
+}: {
+  app: string | null;
+  variant?: "primary" | "nav" | "light" | "outline";
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [copy, setCopy] = useState("Copy address");

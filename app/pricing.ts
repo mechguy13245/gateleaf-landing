@@ -1,23 +1,53 @@
-// Planned pilot pricing, mirroring the app (gateleaf-app src/lib/pricing.ts,
-// decisions GL-054 and LD-003). Nothing is charged today and checkout is not
-// available. Change the planned price here; every mention on the site reads it.
-export const plannedTripPrice = {
-  amountInr: 799,
-  travellers: 4,
-} as const;
+// Monthly plans in US dollars, the same plans and prices as VidLash and
+// Siftwake (decision LD-007, mirrored in the app's GL-059). Checkout isn't
+// available yet, so nothing is charged today. Change a price here; every
+// mention on the site reads it.
+export const plans = [
+  {
+    key: "starter",
+    name: "Starter",
+    priceUsd: 99,
+    featured: false,
+    description: "For a couple or a family planning their Japan trip.",
+  },
+  {
+    key: "business",
+    name: "Business",
+    priceUsd: 499,
+    featured: true,
+    description: "For frequent travellers and groups planning several trips.",
+  },
+  {
+    key: "enterprise",
+    name: "Enterprise",
+    priceUsd: 999,
+    featured: false,
+    description: "For travel agents and companies preparing many visa files.",
+  },
+] as const;
 
-export function formatInr(amount: number) {
-  return "₹" + amount.toLocaleString("en-IN");
+export function formatUsd(amount: number) {
+  return "$" + amount.toLocaleString("en-US");
 }
 
-// Approximate government + VFS cost per applicant: ₹500 visa fee and ₹800 VFS
-// service charge, checked 19 December 2026. Context only; travellers pay it to
-// VFS, never to Gateleaf.
-export const visaFeeContext = "Visa fees are separate: about ₹1,300 per person, paid at VFS.";
+export const lowestPrice = formatUsd(Math.min(...plans.map((plan) => plan.priceUsd)));
 
-export const plannedPrice = `${formatInr(plannedTripPrice.amountInr)} per trip for up to ${plannedTripPrice.travellers} travellers`;
+// "Starter $99, Business $499 and Enterprise $999 a month"
+export const planPrices =
+  plans
+    .map((plan, index) => `${index === plans.length - 1 ? "and " : ""}${plan.name} ${formatUsd(plan.priceUsd)}`)
+    .join(", ")
+    .replace(/, and /, " and ") + " a month";
 
-export const pilotFeatures = [
+export const checkoutNote = "Prices are in US dollars. Checkout isn’t available yet, so nothing is charged today.";
+
+// The government visa fee and VFS service charge per applicant (₹500 and ₹800,
+// checked 19 December 2026) at the ECB reference rate of 18 December 2026
+// (₹92.31 to the dollar). Context only: travellers pay it to VFS, never to
+// Gateleaf.
+export const visaFeeContext = "Visa fees are separate: about $14 per person, paid at VFS.";
+
+export const planFeatures = [
   "Plan your Japan trip with AI",
   "Check flight and hotel dates",
   "Prepare your Japan visa itinerary (Schedule of Stay)",

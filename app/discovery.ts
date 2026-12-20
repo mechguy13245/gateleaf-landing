@@ -5,7 +5,7 @@ const site = {
   "/": {
     title: "Gateleaf — Plan Japan. Get your visa papers right.",
     description:
-      "Plan a Japan trip with AI, check your own flight and hotel dates, and draft your Japan visa itinerary (Schedule of Stay) and checklist for VFS New Delhi. Free during the pilot.",
+      "Plan a Japan trip with AI, check your own flight and hotel dates, and draft your Japan visa itinerary (Schedule of Stay) and checklist for VFS New Delhi. Monthly plans from $99, in US dollars.",
   },
   "/privacy": {
     title: "Privacy policy — Gateleaf",

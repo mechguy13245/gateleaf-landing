@@ -1,24 +1,47 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatInr, pilotFeatures, plannedPrice, plannedTripPrice, visaFeeContext } from "../app/pricing.ts";
+import { discovery } from "../app/discovery.ts";
+import {
+  checkoutNote,
+  formatUsd,
+  lowestPrice,
+  planFeatures,
+  planPrices,
+  plans,
+  visaFeeContext,
+} from "../app/pricing.ts";
 
-test("the planned price is ₹799 per trip for up to four travellers", () => {
-  assert.deepEqual(plannedTripPrice, { amountInr: 799, travellers: 4 });
-  assert.equal(formatInr(plannedTripPrice.amountInr), "₹799");
-  assert.equal(plannedPrice, "₹799 per trip for up to 4 travellers");
+test("the plans are Starter $99, Business $499 and Enterprise $999 a month, like VidLash", () => {
+  assert.deepEqual(
+    plans.map(({ name, priceUsd, featured }) => [name, priceUsd, featured]),
+    [
+      ["Starter", 99, false],
+      ["Business", 499, true],
+      ["Enterprise", 999, false],
+    ],
+  );
+  assert.equal(planPrices, "Starter $99, Business $499 and Enterprise $999 a month");
+  assert.equal(lowestPrice, "$99");
 });
 
-test("rupee amounts use Indian digit grouping", () => {
-  assert.equal(formatInr(1300), "₹1,300");
-  assert.equal(formatInr(250000), "₹2,50,000");
+test("dollar amounts use US digit grouping", () => {
+  assert.equal(formatUsd(999), "$999");
+  assert.equal(formatUsd(99999), "$99,999");
 });
 
-test("visa fees are shown as separate context, paid at VFS", () => {
-  assert.equal(visaFeeContext, "Visa fees are separate: about ₹1,300 per person, paid at VFS.");
+test("checkout and visa fees are stated plainly, in dollars", () => {
+  assert.equal(checkoutNote, "Prices are in US dollars. Checkout isn’t available yet, so nothing is charged today.");
+  assert.equal(visaFeeContext, "Visa fees are separate: about $14 per person, paid at VFS.");
 });
 
-test("no business-software tiers or US dollars remain", () => {
-  const copy = JSON.stringify({ plannedPrice, visaFeeContext, pilotFeatures });
-  assert.doesNotMatch(copy, /\$|USD|\/ ?month|Starter|Business|Enterprise/);
-  assert.ok(pilotFeatures.includes("Prepare your Japan visa itinerary (Schedule of Stay)"));
+test("no rupee prices or per-trip pricing remain", () => {
+  const copy = JSON.stringify({ plans, planPrices, checkoutNote, visaFeeContext, planFeatures, lowestPrice });
+  assert.doesNotMatch(copy, /₹|INR|rupee|lakh|per trip/i);
+  assert.ok(planFeatures.includes("Prepare your Japan visa itinerary (Schedule of Stay)"));
+});
+
+test("the search description quotes the lowest plan price", () => {
+  const { description } = discovery().metadata;
+  assert.match(description, new RegExp(`Monthly plans from \\${lowestPrice}, in US dollars\\.`));
+  assert.doesNotMatch(description, /Free during the pilot|₹/);
 });

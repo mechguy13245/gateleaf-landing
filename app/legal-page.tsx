@@ -4,7 +4,6 @@ import { headers } from "next/headers";
 import Image from "next/image";
 import { Access, Navigation } from "./actions";
 import { email } from "./contact";
-import { Inr } from "./money";
 import { effectiveDate, effectiveDateTime } from "./legal";
 import { About, Brand, SiteFooter } from "./site";
 import { workspaceOrigin } from "./workspace";
@@ -85,9 +84,7 @@ export async function LegalPage({
                   <Icon aria-hidden />
                   <div>
                     <strong>{title}</strong>
-                    <p>
-                      <Inr>{text}</Inr>
-                    </p>
+                    <p>{text}</p>
                   </div>
                 </li>
               ))}

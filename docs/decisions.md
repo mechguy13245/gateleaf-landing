@@ -1,6 +1,6 @@
 # Gateleaf landing decision ledger
 
-Decisions for the landing site, numbered LD-001 onward. The app coordinator mirrors them into the app’s ledger (gateleaf-app `docs/decisions.md`, where GL-054 records the matching app pricing). Each entry gives its date and source, the decision, the rationale, the consequence and the evidence. Accepted does not mean deployed: this site publishes when `main` is pushed (GL-057).
+Decisions for the landing site, numbered LD-001 onward. The app coordinator mirrors them into the app’s ledger (gateleaf-app `docs/decisions.md`, where GL-059 now records the matching app pricing). Each entry gives its date and source, the decision, the rationale, the consequence and the evidence. Accepted does not mean deployed: this site publishes when `main` is pushed (GL-057).
 
 The source for LD-001 to LD-006 is the user’s instruction to fix every finding in the ICP user test of 19 December 2026 (gateleaf-app `docs/audits/2026-12-19-icp-user-test.md`). The test was run as a first-time North Indian couple planning an April trip and filing at VFS New Delhi. Screenshots named below are in the coordinator’s `Gateleaf/fixes/landing/final/` evidence folder, outside this repository. `D` files are desktop Chromium at 1440 × 900 and `M` files are WebKit iPhone 15 emulation at 390 × 844.
 
@@ -38,7 +38,7 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
 ## LD-003 — Price per trip in rupees: free during the pilot, ₹799 planned
 
 - **Date and source:** 19 December 2026. Finding 2 and the scorecard’s trust row (“$99–$999 a month in US dollars”). The landing carries the same figures as the app’s GL-054.
-- **Status:** accepted. **Implementation:** implemented. Checkout is **not implemented**.
+- **Status:** superseded by LD-007 on 20 December 2026. **Implementation:** removed; the site no longer shows ₹ prices.
 - **Decision:**
   - Remove the Starter $99, Business $499 and Enterprise $999 monthly USD plans.
   - Show two cards. “Free during the pilot” has the Plan my trip action. “After the pilot · planned” shows ₹799 per trip for up to 4 travellers, says it’s one payment per trip rather than a subscription, and says it isn’t charged during the pilot and checkout isn’t available yet.
@@ -109,6 +109,34 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
 - **Rationale:** consistent names from the landing into the app, and the VFS list’s own term, “Itinerary in Japan”, make the hand-off feel like one product. The old row name implied that Gateleaf drafts the visa application.
 - **Consequence:** if the app renames its planning button, update `Access` in `app/actions.tsx`.
 - **Evidence:** `D01-landing-fold.png`, `D03-sample-jan11.png` and `M05-sample-jan11.png`. `tests/checks.test.mjs` checks the renamed row.
+
+## LD-007 — Monthly plans in US dollars, the same as VidLash
+
+- **Date and source:** 20 December 2026. The user: “All pricing will be in dollars only. Why is the Gateleaf landing having INR pricing? Change into dollar … See how [VidLash] does it and make it similar.” Asked which prices, the user chose “Same as VidLash: $99/$499/$999”. The app records the same change as GL-059.
+- **Status:** accepted. **Implementation:** implemented. Checkout is **not implemented**. Supersedes LD-003.
+- **Decision:**
+  - Show three monthly plans in US dollars, laid out like the VidLash landing: Starter $99, Business $499 (marked “Featured plan”) and Enterprise $999.
+  - Each card shows the plan name, who it is for, the price per month, “Monthly plan · US dollars”, a Plan my trip action and the same “Included with every plan” list. The plans differ only in price and audience. No per-plan limits exist, so none are shown.
+  - Below the cards: “Prices are in US dollars. Checkout isn’t available yet, so nothing is charged today.” and “Visa fees are separate: about $14 per person, paid at VFS.” The fee is ₹1,300 per applicant (₹500 visa fee plus ₹800 VFS service charge) at the ECB reference rate of 18 December 2026, ₹92.31 to the dollar.
+  - The hero note says “Plans from $99 a month”. The search description ends “Monthly plans from $99, in US dollars.”
+  - The terms’ Pricing section lists the plans and says checkout isn’t available, nothing is charged today, we’ll tell users before charging starts, and visa fees are paid at VFS.
+  - No ₹ remains on the site, so the system-font rupee helper (`app/money.tsx`) and its styles are removed.
+- **Rationale:** the user’s rule is one currency, US dollars, in every app, with the same plans and prices as VidLash and Siftwake. This reverses LD-003’s rupee price per trip, which came from the ICP test’s finding 2.
+- **Consequence:**
+  - Prices live in `app/pricing.ts`. Keep them equal to the app’s `src/lib/pricing.ts` and to the shared Dodo catalog (GL-090, on the app’s unmerged `payments/dodo-checkout` branch).
+  - The ICP test’s warning still stands: someone planning one holiday may find a monthly subscription the wrong shape.
+  - Launching checkout needs its own decision.
+- **Evidence:**
+  - `tests/pricing.test.mjs` checks:
+    - the three plans and their prices;
+    - US digit grouping;
+    - the checkout and visa-fee lines;
+    - that no ₹, lakh or per-trip wording remains;
+    - that the search description quotes the lowest price.
+  - Headless Chromium at 1440 × 1000 and 900 × 1100, and WebKit iPhone 13:
+    - three cards, side by side on desktop and stacked below 1,000 px wide;
+    - no horizontal overflow and no console errors;
+    - every call to action opens the app’s `/#start`.
 
 ## Page weight and speed
 

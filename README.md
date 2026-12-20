@@ -25,7 +25,7 @@ The preview accepts no file uploads and performs no immigration assessment or re
 
 On localhost or 127.0.0.1, Plan my trip and Sign in open the workspace on the same host at port 3026. Plan my trip uses the app’s own label for the action it opens. Run gateleaf-app alongside this site. For an available public workspace set `GATELEAF_APP_ORIGIN` to its HTTPS origin at runtime. Public hosts without a configured origin retain the preview path and never send a visitor to their own localhost.
 
-Pricing is free during the pilot, with a planned ₹799 per trip for up to four travellers that is not charged today. The figures live in [app/pricing.ts](app/pricing.ts) and mirror the app’s pricing screen. Every rupee sign is set in the system font through [app/money.tsx](app/money.tsx), because the bundled fonts only carry ₹ in extra latin-ext files.
+Pricing shows three monthly plans in US dollars, the same as VidLash and Siftwake: Starter $99, Business $499 and Enterprise $999 (LD-007). Checkout isn’t available yet, so nothing is charged today. The figures live in [app/pricing.ts](app/pricing.ts) and match the app’s pricing screen.
 
 The [privacy policy](app/privacy/page.tsx) and [terms](app/terms/page.tsx) describe the app’s documented behaviour. Statements they share with the FAQ, such as the AI service, retention and the checklist scope, live in [app/legal.ts](app/legal.ts). Update them together with the app, and change the effective date when the meaning changes.
 
