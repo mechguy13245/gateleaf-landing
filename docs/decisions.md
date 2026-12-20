@@ -137,6 +137,7 @@ The source for LD-001 to LD-006 is the user’s instruction to fix every finding
     - three cards, side by side on desktop and stacked below 1,000 px wide;
     - no horizontal overflow and no console errors;
     - every call to action opens the app’s `/#start`.
+  - **Live:** landing `a6a0ded` (`dpl_A3SKALskcg2XM4LnL3cXZgzyoy1N`, READY 20 December 11:39 IST). `scripts/verify-deployment.mjs` passed against production. The live home, terms and search description quote the dollar plans, with no ₹, lakh or “per trip”.
 
 ## Page weight and speed
 
