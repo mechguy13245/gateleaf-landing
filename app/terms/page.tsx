@@ -33,7 +33,7 @@ const points = [
   {
     icon: BadgeDollarSign,
     title: "Monthly plans in US dollars",
-    text: `${planPrices}. Checkout isn’t available yet, so nothing is charged today.`,
+    text: `${planPrices}. Review the total at checkout before paying.`,
   },
 ];
 
@@ -149,8 +149,8 @@ const sections: LegalSection[] = [
           . Taxes are added where the law requires.
         </li>
         <li>
-          <strong>Billing.</strong> Checkout isn’t available yet, so nothing is charged today. Using Gateleaf or
-          viewing a plan doesn’t create a paid subscription. We’ll tell you before charging starts.
+          <strong>Billing.</strong> A paid subscription starts after you complete hosted checkout and renews monthly
+          until cancelled. Manage or cancel your subscription from billing. Viewing a plan doesn’t create a subscription.
         </li>
         <li>
           <strong>Visa fees.</strong> {visaFeeContext} Gateleaf doesn’t collect them.

@@ -136,8 +136,7 @@ const sections: LegalSection[] = [
         </ul>
         <p>
           Your information may be processed outside India, including in Japan, where the app’s servers and database
-          run, and in the United States, for AI processing. Gateleaf has no advertising, booking or payment partners,
-          so your trip isn’t shared with any.
+          run, and in the United States, for AI processing. Dodo Payments handles checkout and subscription billing using your email and billing information. We do not send your itinerary or travel documents to Dodo Payments.
         </p>
       </>
     ),

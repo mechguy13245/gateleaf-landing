@@ -1,6 +1,5 @@
 // Monthly plans in US dollars, the same plans and prices as VidLash and
-// Siftwake (decision LD-007, mirrored in the app's GL-059). Checkout isn't
-// available yet, so nothing is charged today. Change a price here; every
+// Siftwake (decision LD-007, mirrored in the app's GL-059). Change a price here; every
 // mention on the site reads it.
 export const plans = [
   {
@@ -39,7 +38,7 @@ export const planPrices =
     .join(", ")
     .replace(/, and /, " and ") + " a month";
 
-export const checkoutNote = "Prices are in US dollars. Checkout isn’t available yet, so nothing is charged today.";
+export const checkoutNote = "Review your plan and confirm availability in the app. Prices are in US dollars. Paid subscriptions renew monthly and can be cancelled from billing.";
 
 // The government visa fee and VFS service charge per applicant (₹500 and ₹800,
 // checked 19 December 2026) at the ECB reference rate of 18 December 2026

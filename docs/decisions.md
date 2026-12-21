@@ -152,3 +152,7 @@ These measurements support LD-002 and LD-003. They compare the base `e3bdb32` an
 | Desktop cumulative layout shift | 0.0021 | 0.0017 |
 
 The test report measured 662 KB on the same page.
+
+## LD-008 — Review the selected subscription in Gateleaf
+
+On 21 December 2026 the user requested live Dodo checkout for all three USD plans. Each price now links to its plan review in the app, which checks availability and requires sign-in before starting payment. This supersedes the checkout notice in LD-007. Prices, visa fee context and existing plan features remain unchanged. The landing page stores no payment credentials. The pricing tests check the disclosure and the production build checks the page.

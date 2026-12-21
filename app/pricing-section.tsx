@@ -1,5 +1,4 @@
-import { Check, Info, Landmark } from "lucide-react";
-import { Access } from "./actions";
+import { ArrowRight, Check, Info, Landmark } from "lucide-react";
 import { checkoutNote, formatUsd, planFeatures, plans, visaFeeContext } from "./pricing";
 
 export function PricingSection({ app }: { app: string | null }) {
@@ -31,7 +30,12 @@ export function PricingSection({ app }: { app: string | null }) {
               <span>/month</span>
             </p>
             <p className="pricing-billing">Monthly plan · US dollars</p>
-            <Access app={app} variant={plan.featured ? "primary" : "outline"} />
+            <a
+              href={`${app ?? "https://gateleaf-app.vercel.app"}/billing?plan=${plan.key}`}
+              className={plan.featured ? "btn btn-primary" : "btn btn-outline"}
+            >
+              Review {plan.name} <ArrowRight size={19} aria-hidden />
+            </a>
             <div className="pricing-includes">
               <h4>Included with every plan:</h4>
               <ul>

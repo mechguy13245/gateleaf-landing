@@ -30,7 +30,7 @@ test("dollar amounts use US digit grouping", () => {
 });
 
 test("checkout and visa fees are stated plainly, in dollars", () => {
-  assert.equal(checkoutNote, "Prices are in US dollars. Checkout isn’t available yet, so nothing is charged today.");
+  assert.equal(checkoutNote, "Review your plan and confirm availability in the app. Prices are in US dollars. Paid subscriptions renew monthly and can be cancelled from billing.");
   assert.equal(visaFeeContext, "Visa fees are separate: about $14 per person, paid at VFS.");
 });
 
