@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { email } from "./contact";
 
@@ -51,6 +52,24 @@ export function About() {
 export function SiteFooter({ home = "#top" }: { home?: string }) {
   return (
     <footer className="wrap">
+      <section className="trip-resources" aria-labelledby="trip-resources-title">
+        <div>
+          <h2 id="trip-resources-title">Japan trip planner and visa itinerary</h2>
+          <p>Gateleaf helps you plan each day in Japan and check flight and hotel dates. The visa checklist covers self-funded adults with ordinary Indian passports applying for tourism through VFS New Delhi without a guarantor.</p>
+        </div>
+        <div>
+          <h3>Plan your trip</h3>
+          <Link href="/#sample">Check dates on a sample trip</Link>
+          <Link href="/#groups">Plan a group trip</Link>
+          <Link href="/#pricing">Compare planner subscriptions</Link>
+        </div>
+        <div>
+          <h3>Prepare your paperwork</h3>
+          <Link href="/#itinerary">Draft a Schedule of Stay</Link>
+          <a href="/sample-japan-visa-itinerary.pdf">Sample Japan visa itinerary (PDF)</a>
+          <Link href="/#faq">Visa checklist questions</Link>
+        </div>
+      </section>
       <Brand href={home} />
       <span className="credit">
         A product of <a href="https://helion.agency">Helion Studio</a>

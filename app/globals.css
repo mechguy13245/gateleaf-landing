@@ -1713,3 +1713,65 @@ footer .brand svg {
     transition: none !important;
   }
 }
+
+footer.wrap {
+  flex-wrap: wrap;
+}
+
+.trip-resources {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+.trip-resources h2 {
+  margin: 0 0 12px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 32px;
+}
+.trip-resources p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.trip-resources h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.trip-resources a {
+  display: block;
+  width: fit-content;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.trip-resources a:hover {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 850px) {
+  .trip-resources {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .trip-resources > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .trip-resources {
+    grid-template-columns: 1fr;
+  }
+}
