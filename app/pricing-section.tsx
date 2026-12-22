@@ -31,10 +31,10 @@ export function PricingSection({ app }: { app: string | null }) {
             </p>
             <p className="pricing-billing">Monthly plan · US dollars</p>
             <a
-              href={`${app ?? "https://gateleaf-app.vercel.app"}/billing?plan=${plan.key}`}
+              href={`${app ?? "https://gateleaf-app.vercel.app"}/billing/start?plan=${plan.key}`}
               className={plan.featured ? "btn btn-primary" : "btn btn-outline"}
             >
-              Review {plan.name} <ArrowRight size={19} aria-hidden />
+              Checkout {plan.name} <ArrowRight size={19} aria-hidden />
             </a>
             <div className="pricing-includes">
               <h4>Included with every plan:</h4>
@@ -58,6 +58,20 @@ export function PricingSection({ app }: { app: string | null }) {
           <Landmark size={20} aria-hidden />
           <span>{visaFeeContext}</span>
         </p>
+      </div>
+
+      <h2>Buy credits</h2>
+      <p>One-time credit packs in USD.</p>
+      <div className="pricing-grid">
+        {[[100, "$9.99"], [500, "$49.99"], [1000, "$99.99"]].map(([credits, price]) => (
+          <article className="pricing-card" key={credits}>
+            <h3>{Number(credits).toLocaleString("en-US")} credits</h3>
+            <p><strong>{price} USD</strong></p>
+            <a className="btn btn-outline" href={`${app ?? "https://gateleaf-app.vercel.app"}/billing/start?plan=credit-${credits}`}>
+              Buy {Number(credits).toLocaleString("en-US")} credits
+            </a>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -156,3 +156,7 @@ The test report measured 662 KB on the same page.
 ## LD-008 — Review the selected subscription in Gateleaf
 
 On 21 December 2026 the user requested live Dodo checkout for all three USD plans. Each price now links to its plan review in the app, which checks availability and requires sign-in before starting payment. This supersedes the checkout notice in LD-007. Prices, visa fee context and existing plan features remain unchanged. The landing page stores no payment credentials. The pricing tests check the disclosure and the production build checks the page.
+
+## LD-009 — Checkout buttons and credit packs
+
+On 22 December 2026 the user requested a checkout button under each price. The monthly plan cards and one-time credit packs link to the selected offer in the Gateleaf app, which binds the purchase to the signed-in account and opens Dodo checkout after domain approval. This extends LD-008 and removes the availability notice from the pricing cards.
