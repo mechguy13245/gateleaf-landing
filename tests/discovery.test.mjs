@@ -17,20 +17,20 @@ test("canonical, Open Graph and sitemap URLs share the configured landing origin
     assert.equal(metadata.alternates.canonical, home);
     assert.equal(metadata.openGraph.url, home);
     assert.equal(robots.sitemap, home + "sitemap.xml");
-    assert.deepEqual(sitemap, [{ url: home }, { url: home + "privacy" }, { url: home + "terms" }]);
+    assert.deepEqual(sitemap, [{ url: home }, { url: home + "guides/japan-visa-itinerary-example" }, { url: home + "privacy" }, { url: home + "terms" }]);
   }
 });
 
-test("the privacy policy and terms have their own canonical URLs and titles", () => {
+test("the guide and legal pages have their own canonical URLs and titles", () => {
   const home = "https://gateleaf.example/";
-  for (const page of ["privacy", "terms"]) {
+  for (const page of ["guides/japan-visa-itinerary-example", "privacy", "terms"]) {
     const { metadata } = discovery(home, "/" + page);
     assert.equal(metadata.alternates.canonical, home + page);
     assert.equal(metadata.openGraph.url, home + page);
     assert.deepEqual(metadata.robots, { index: true, follow: true });
     assert.notEqual(metadata.title, discovery(home).metadata.title);
   }
-  assert.deepEqual(pages, ["/", "/privacy", "/terms"]);
+  assert.deepEqual(pages, ["/", "/guides/japan-visa-itinerary-example", "/privacy", "/terms"]);
 });
 
 test("the home page makes one promise: Japan planning and visa papers", () => {

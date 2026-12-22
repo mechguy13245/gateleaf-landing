@@ -154,6 +154,7 @@ export default async function Home() {
                 Try a sample trip
               </a>
             </div>
+            <p><a className="inline-link" href="/guides/japan-visa-itinerary-example">See a Japan visa itinerary example</a></p>
             <p className="hero-note">
               <span className="nowrap">Plans from {lowestPrice} a month</span>
               {app && (

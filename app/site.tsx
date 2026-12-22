@@ -65,7 +65,7 @@ export function SiteFooter({ home = "#top" }: { home?: string }) {
         </div>
         <div>
           <h3>Prepare your paperwork</h3>
-          <Link href="/#itinerary">Draft a Schedule of Stay</Link>
+          <Link href="/guides/japan-visa-itinerary-example">See an example Schedule of Stay</Link>
           <a href="/sample-japan-visa-itinerary.pdf">Sample Japan visa itinerary (PDF)</a>
           <Link href="/#faq">Visa checklist questions</Link>
         </div>

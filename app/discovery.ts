@@ -7,6 +7,10 @@ const site = {
     description:
       "Plan a Japan trip with AI, check your own flight and hotel dates, and draft your Japan visa itinerary (Schedule of Stay) and checklist for VFS New Delhi. Monthly plans from $99, in US dollars.",
   },
+  "/guides/japan-visa-itinerary-example": {
+    title: "Japan Visa Itinerary Example and Schedule of Stay | Gateleaf",
+    description: "See a fictional three-day Japan Schedule of Stay with dates, activities, contacts and accommodation, and download the official itinerary form.",
+  },
   "/privacy": {
     title: "Privacy policy — Gateleaf",
     description:
