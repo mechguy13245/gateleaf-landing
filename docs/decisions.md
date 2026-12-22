@@ -160,3 +160,7 @@ On 21 December 2026 the user requested live Dodo checkout for all three USD plan
 ## LD-009 — Checkout buttons and credit packs
 
 On 22 December 2026 the user requested a checkout button under each price. The monthly plan cards and one-time credit packs link to the selected offer in the Gateleaf app, which binds the purchase to the signed-in account and opens Dodo checkout after domain approval. This extends LD-008 and removes the availability notice from the pricing cards.
+
+## LD-010 — Subscription plans on public pricing
+
+On 22 December 2026 the user requested a single click into checkout and restricted credit top-ups to paid subscribers. Public pricing keeps the three monthly plans and opens the app's checkout handoff for the selected plan. Subscribers buy credit packs inside Gateleaf. This updates LD-009.
