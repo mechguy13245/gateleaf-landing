@@ -164,3 +164,7 @@ On 22 December 2026 the user requested a checkout button under each price. The m
 ## LD-010 — Subscription plans on public pricing
 
 On 22 December 2026 the user requested a single click into checkout and restricted credit top-ups to paid subscribers. Public pricing keeps the three monthly plans and opens the app's checkout handoff for the selected plan. Subscribers buy credit packs inside Gateleaf. This updates LD-009.
+
+## LD-011 — Get started on pricing cards
+
+On 22 December 2026 the user requested “Get started” on monthly pricing cards. Each card keeps its one-click handoff to the selected plan and names that plan in its accessible label.
