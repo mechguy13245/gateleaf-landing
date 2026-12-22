@@ -168,3 +168,7 @@ On 22 December 2026 the user requested a single click into checkout and restrict
 ## LD-011 — Get started on pricing cards
 
 On 22 December 2026 the user requested “Get started” on monthly pricing cards. Each card keeps its one-click handoff to the selected plan and names that plan in its accessible label.
+
+## LD-012 — Move to gateleaf.org
+
+On 22 December 2026 the user requested links to the branded Gateleaf app. Terms, the itinerary guide and other public routes use `www.gateleaf.org` as their canonical origin. The former landing alias redirects to the equivalent path. App calls to action use `app.gateleaf.org`, including the selected plan on checkout links.

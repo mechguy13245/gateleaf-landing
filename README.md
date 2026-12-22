@@ -56,7 +56,7 @@ The `gateleaf-landing` project uses Next.js, Node.js 22 and the repository root.
 
 | Variable | Value |
 | --- | --- |
-| `GATELEAF_LANDING_ORIGIN` | `https://gateleaf-landing.vercel.app` |
+| `GATELEAF_LANDING_ORIGIN` | `https://www.gateleaf.org` |
 | `GATELEAF_APP_ORIGIN` | The available public HTTPS workspace origin |
 
 The landing site needs no Supabase credentials, management token or database secret. Local `.env` files remain ignored by Git and are explicitly excluded from Vercel uploads. `vercel.json` records the framework, build and install commands. Inspect uploads with `vercel deploy --dry --json` before a CLI release.
@@ -64,7 +64,7 @@ The landing site needs no Supabase credentials, management token or database sec
 Once both sites are available, verify the public landing responses and workspace links:
 
 ```sh
-node scripts/verify-deployment.mjs https://gateleaf-landing.vercel.app https://gateleaf-app.vercel.app
+node scripts/verify-deployment.mjs https://www.gateleaf.org https://app.gateleaf.org
 ```
 
 ## Verification

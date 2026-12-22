@@ -2,5 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "installCommand": "npm ci"
+  "installCommand": "npm ci",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "gateleaf-landing\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.gateleaf.org/:path*",
+      "permanent": true
+    }
+  ]
 }

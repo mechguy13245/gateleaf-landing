@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 
-const base = new URL(process.argv[2] || "https://gateleaf-landing.vercel.app").origin;
-const app = new URL(process.argv[3] || "https://gateleaf-app.vercel.app").origin;
+const base = new URL(process.argv[2] || "https://www.gateleaf.org").origin;
+const app = new URL(process.argv[3] || "https://app.gateleaf.org").origin;
 const canonical = new URL(process.env.GATELEAF_LANDING_ORIGIN || base).origin;
 const headers = { "User-Agent": "Googlebot" };
 

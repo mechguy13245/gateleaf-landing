@@ -47,7 +47,7 @@ export function PricingSection({ app }: { app: string | null }) {
             </p>
             <p className="pricing-billing">Monthly plan · US dollars</p>
             <a
-              href={`${app ?? "https://gateleaf-app.vercel.app"}/billing/start?plan=${plan.key}`}
+              href={`${app ?? "https://app.gateleaf.org"}/billing/start?plan=${plan.key}`}
               className={plan.featured ? "btn btn-primary" : "btn btn-outline"}
               aria-label={`Get started with ${plan.name}`}
             >
