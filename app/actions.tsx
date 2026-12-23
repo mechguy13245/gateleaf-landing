@@ -17,7 +17,7 @@ export function Access({
   const Arrow = variant === "nav" ? ArrowUpRight : ArrowRight;
 
   if (app) return (
-    <a href={app + "/#start"} className={"btn btn-" + variant}>
+    <a href={app + "/?entry=start"} className={"btn btn-" + variant}>
       Plan my trip <Arrow size={variant === "nav" ? 17 : 19} aria-hidden />
     </a>
   );
@@ -111,7 +111,7 @@ export function Navigation({ app, base = "" }: { app: string | null; base?: stri
         <a href={base + "#groups"}>For groups</a>
         <a href={base + "#pricing"}>Pricing</a>
         <a href={base + "#faq"}>FAQ</a>
-        {app && <a href={app + "/#signin"}>Sign in</a>}
+        {app && <a href={app + "/?entry=signin"}>Sign in</a>}
       </div>
     </nav>
   );
