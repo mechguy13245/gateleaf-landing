@@ -177,8 +177,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This website doesn’t set cookies or use analytics. The Gateleaf app uses its own cookies only to keep you
-          signed in and to finish Google sign-in. It has no advertising cookies.
+          Gateleaf uses PostHog to count visits and checkout steps. A first-party cookie keeps a random browser ID
+          across the website and workspace. The app also uses essential cookies for sign-in. You can{" "}
+          <a href="?analytics=off">disable PostHog analytics</a> for this browser.
         </p>
         <p>
           If anonymous usage counts are switched on, the app counts visits to each step without account IDs or
