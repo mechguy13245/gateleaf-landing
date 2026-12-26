@@ -1,4 +1,6 @@
-import { ArrowRight, Check, Info, Landmark } from "lucide-react";
+import { ArrowRight, Info, Landmark } from "lucide-react";
+import { PricingCard } from "@/components/ui/pricing-card";
+import { PricingSection as PricingGrid } from "@/components/ui/pricing-section";
 import {
   checkoutNote,
   formatUsd,
@@ -25,46 +27,29 @@ export function PricingSection({ app }: { app: string | null }) {
         </h2>
         <p>Monthly plans in US dollars. The same tools on every plan.</p>
       </div>
-      <div className="pricing-grid">
-        {plans.map((plan) => (
-          <article
-            key={plan.key}
-            className={
-              plan.featured ? "pricing-card pricing-featured" : "pricing-card"
-            }
-            aria-labelledby={`plan-${plan.key}`}
-          >
-            <div className="pricing-plan-heading">
-              <h3 id={`plan-${plan.key}`}>{plan.name}</h3>
-              {plan.featured && (
-                <span className="pricing-tag">Featured plan</span>
-              )}
-            </div>
-            <p className="pricing-description">{plan.description}</p>
-            <p className="pricing-price">
-              <strong>{formatUsd(plan.priceUsd)}</strong>
-              <span>/month</span>
-            </p>
-            <p className="pricing-billing">Monthly plan · US dollars</p>
-            <a
-              href={`${app ?? "https://app.gateleaf.org"}/billing/start?plan=${plan.key}`}
-              className={plan.featured ? "btn btn-primary" : "btn btn-outline"}
-              aria-label={`Get started with ${plan.name}`}
-            >
-              Get started <ArrowRight size={19} aria-hidden />
-            </a>
-            <div className="pricing-includes">
-              <h4>Included with every plan:</h4>
-              <ul>
-                {planFeatures.map((feature) => (
-                  <li key={feature}>
-                    <Check size={17} aria-hidden /> {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
+      <div className="pricing-offers">
+        <PricingGrid>
+          {plans.map((plan) => (
+            <PricingCard
+              key={plan.key}
+              name={plan.name}
+              price={formatUsd(plan.priceUsd)}
+              period="USD / month"
+              description={plan.description}
+              features={planFeatures}
+              badge={plan.featured ? "Recommended" : undefined}
+              action={
+                <a
+                  href={`${app ?? "https://app.gateleaf.org"}/billing/start?plan=${plan.key}`}
+                  className={plan.featured ? "btn btn-primary" : "btn btn-outline"}
+                  aria-label={`Get started with ${plan.name}`}
+                >
+                  Get started <ArrowRight size={19} aria-hidden="true" />
+                </a>
+              }
+            />
+          ))}
+        </PricingGrid>
       </div>
       <div className="pricing-notes">
         <p>
