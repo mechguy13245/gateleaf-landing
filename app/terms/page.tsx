@@ -159,6 +159,24 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "refunds",
+    title: "Refunds and cancellation",
+    body: (
+      <>
+        <p>
+          Sign in to Gateleaf, open Pricing and choose Manage billing to cancel before your next renewal date.
+          Your current paid period runs until the date shown in billing.
+        </p>
+        <p>
+          For a refund request, duplicate charge or missing paid access, email {mail} with your checkout email,
+          receipt or transaction reference, and a short description. Keep card details and travel documents private.
+          Requests are reviewed under the terms shown at checkout and applicable law. Approved refunds are processed
+          through the payment provider.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "pilot",
     title: "A pilot can change",
     body: (

@@ -79,6 +79,8 @@ export function SiteFooter({ home = "#top" }: { home?: string }) {
         <span aria-hidden>·</span>
         <a href="/terms">Terms</a>
         <span aria-hidden>·</span>
+        <a href="/terms#refunds">Refunds and cancellation</a>
+        <span aria-hidden>·</span>
         <a href={"mailto:" + email}>Contact</a>
       </nav>
       <a href="#top" className="back">
